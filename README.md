@@ -1,0 +1,79 @@
+# Capstone — Eaton Shao (FA550, Data Story)
+
+Set up 1 December 2026. Question, data and form are in `shaoeaton_proposal.pdf` (11 Nov).
+
+## Run from here
+
+In R, `setwd("C:/Users/eaton/Documents/shaoeaton_capstone")`. The folder copies the
+`a3_rerun_fixed` layout, so the A4/A5 scripts run here with no path changes.
+
+## Where each file came from
+
+| File | Copied from | Why |
+|---|---|---|
+| `pipeline/output/stage5_final.rds` | `Documents/a3/pipeline/pipeline/output/` | ZCTA walkability (NATWALKIND, D1B, TOTPOP) + PLACES LPA |
+| `pipeline/output/stage2_sld_clean.rds` | same | block-group SLD, needed to rebuild the transit-free index |
+| `data/zcta_blkgrp_pieces.txt` | `Documents/a3/pipeline/data/` | 2020 crosswalk pieces (stage 4 input) |
+| `pipeline/00_config.R`, `utils.R`, `04_resolve_key.R` | `Documents/shaoeaton_A4/pipeline/` | needed by `read_crosswalk()` |
+| `scripts/slope_check.R` | `Documents/shaoeaton_A5/` | within-region resampling, to adapt for walk share |
+| `scripts/from_A4/a3_decision_checks.R` | `Documents/shaoeaton_A4/pipeline/analysis/` | where the transit-free index (`WALK_NOTR`) is computed (line 24); not saved anywhere as data |
+| `chart_code/*` | `Documents/shaoeaton_A5/chart_code/` | A5 chart code and `.rds` reader |
+
+Check on copy (1 Dec): `stage5_final.rds` reproduces `slope_check_output.txt`:
+28,001 analysis ZCTAs, 441 cells with 20+ ZCTAs (24,205 ZCTAs), national slope -0.478,
+within-cell slope -0.008. Copied from `a3`, not `a3_rerun_fixed` (A4 Finding 0: byte-identical).
+
+| `data/acs2024_b08301_zcta.csv` | `Documents/` (top level) | ACS 2020-2024 B08301, 33,772 ZCTAs, all 21 lines with MOEs |
+| `scripts/checks/verify_stage5.py`, `verify_acs.py` | new | check the copied data (Python; uses `chart_code/read_rds.py`) |
+
+## ACS join check (1 Dec, `scripts/checks/verify_acs.py`)
+
+Walk share = `_019E / (_001E - _021E)`; walk-count CV = `(_019M / 1.645) / _019E`.
+Every join figure in the proposal reproduces:
+
+| Figure | Proposal | Reproduced | Base |
+|---|---|---|---|
+| ACS ZCTAs / in 50 states + DC | 33,772 / 33,640 | 33,772 / 33,640 | ACS file |
+| Analysis ZCTAs matched | 27,999 of 28,001 | 27,999 | analysis set |
+| Usable walk share | 27,712 | 27,712 | analysis set |
+| Spearman, NATWALKIND vs walk share | +0.29 | +0.290 | analysis set |
+| Walk-count CV <= 0.30 | 3,128 | 3,128 | analysis set |
+| Median walk share | 1.24% | 1.24% | **33,640 ACS ZCTAs** (1.33% on the analysis set) |
+| ZCTAs with no walkers | 9,758 | 9,758 | **33,640 ACS ZCTAs** (6,538 on the analysis set) |
+| Median work from home | 9.71% | 9.71% | **33,640 ACS ZCTAs** (9.90% on the analysis set) |
+
+The +0.29 uses the full NATWALKIND, not the transit-free index the proposal says it uses.
+
+## Falsification test (`scripts/02_falsification_test.R`, run in R 1 Dec, 21:26)
+
+Official result is the R run below. An independent Python run (`scripts/checks/walk_notr.py` +
+`ftest.py`) gives identical counts and point estimates; intervals differ only through the random
+resamples (Python: +0.258 to +0.306, and +0.036 to +0.395 reliable-only). R replication check:
+re-aggregated NATWALKIND matches the pipeline exactly (max difference 0).
+
+| | All usable ZCTAs | Reliable only (CV <= 0.30) |
+|---|---|---|
+| Regions (1x1 degree cells, 20+ ZCTAs) / ZCTAs | 437 / 23,912 | 27 / 1,230 |
+| Combined within-region r, walkability (no transit) vs walk share | +0.284 (95% +0.258 to +0.307) | +0.234 (+0.051 to +0.398) |
+| Commuter-weighted | +0.289 (+0.226 to +0.337) | +0.240 (+0.055 to +0.431) |
+| Same ZCTAs, walkability vs inactivity (the A5 link) | -0.086 | -0.178 |
+| Regions with 100+ ZCTAs, positive | 39 of 40 (38 weighted) | n/a (1 region) |
+
+By the proposal's test the claim survives: the interval excludes zero and 39 of 40 large
+regions are positive (threshold 30).
+
+Chart 2 (`chart_code/chart2_headline.py` -> `charts/chart2_headline.png`) is drawn from the R
+run's `output/regions_walkshare.csv`. Note: the largest negative region is cell 40 -74 (New York
+City / northern NJ, 309 ZCTAs), walk-share r -0.37; likely walking-to-transit, untested.
+
+Check-in draft: `checkin/shaoeaton_checkin.md`.
+
+## Missing
+
+- **`count_b08301.R`**, the script that pulled the ACS file (run from `a3_rerun_fixed` per its
+  `.Rhistory`), is not in a3_rerun_fixed, a3_rerun_fresh, a3, A4, A5, dataviz-tools or Downloads.
+  Replaced by **`scripts/01_get_acs.R`**. Run 1 Dec, 21:19: "Pulled 33772 ZCTAs x 42 variables
+  (ACS 2020-2024 5-year, B08301) / Matches the existing data/acs2024_b08301_zcta.csv in every
+  cell." The download step reproduces. 3,128 reliable ZCTAs also confirmed in R the same evening.
+- No saved R join script: the join above is checked in Python only.
+- `charts/` and `story/` do not exist yet.
