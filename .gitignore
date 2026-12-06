@@ -1,0 +1,14 @@
+# Keep secrets and scratch files out of the repository
+.Renviron
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.pyc
+
+# Throwaway copies written by the Python checks
+walk_notr_py.csv
+regions_py.csv
+
+# A separate empty repository created by mistake; delete the folder
+FA550 Capstone Final/

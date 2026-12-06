@@ -2,6 +2,24 @@
 
 Set up 1 December 2026. Question, data and form are in `shaoeaton_proposal.pdf` (11 Nov).
 
+## How to reproduce
+
+1. **Software.** R (tested on 4.5) with the `jsonlite` package; `data.table` is optional and
+   only speeds up reading. Python 3 with `pandas`, `numpy`, `scipy` and `matplotlib`.
+2. **Open R in this folder** (or `setwd()` to it). Every script uses paths relative to here.
+3. **ACS data (optional).** `data/acs2024_b08301_zcta.csv` is included. To re-pull it, put
+   `CENSUS_API_KEY=your_key` in your `.Renviron` (never commit it), restart R, and run
+   `source("scripts/01_get_acs.R")`. It compares with the included file and never overwrites it.
+4. **The test.** `source("scripts/02_falsification_test.R")`. Expected: 437 regions, combined
+   within-region r +0.284, 39 of 40 large regions positive. Writes `output/`.
+5. **Chart 2.** `python chart_code/chart2_headline.py output/regions_walkshare.csv charts/chart2_headline.png`
+6. **Independent checks (optional).** `scripts/checks/`, Python; usage at the top of each file.
+
+`pipeline/output/stage2_sld_clean.rds` and `stage5_final.rds` are outputs of the A3 pipeline
+(EPA Smart Location Database v3 + CDC PLACES 2025 + Census 2020 crosswalk), rerun in A4 with
+byte-identical results. They are included rather than rebuilt here, because the raw inputs
+are about 1.5 GB.
+
 ## Run from here
 
 In R, `setwd("C:/Users/eaton/Documents/shaoeaton_capstone")`. The folder copies the
