@@ -1,6 +1,6 @@
 # Capstone Check-in — Eaton Shao
 
-FA550 · 6 December 2026 · **Track: Data Story** · Proposal: 11 November
+FA550 · 6 December 2026 · **Track: Data Story** · Proposal: due 11 November, submitted late on 1 December
 
 ## Section 1: What exists
 
@@ -55,7 +55,7 @@ ACS file sat in older folders.
 **The test came back, and the claim survives.** *Was:* I would be wrong if the combined
 within-region rank correlation between walkability and walk share had a 95% interval including
 zero, or were positive in fewer than 30 of the 40 regions with 100+ ZCTAs. *Now:* +0.284
-(+0.258 to +0.307), positive in 39 of 40. By the test I set in November, the claim holds. On the
+(+0.258 to +0.307), positive in 39 of 40. By the test I set in the proposal, the claim holds. On the
 same ZCTAs the A5 link with inactivity is −0.086, and that contrast is what the essay is about.
 *What forced it:* running the test.
 
@@ -81,8 +81,9 @@ shifted half a degree.
 
 **Smaller changes.**
 
-- The script that pulled the ACS file (`count_b08301.R`) was lost; I rewrote it as
-  `01_get_acs.R`, which reproduces the file exactly. **[CHECK: when the original last ran.]**
+- The script that pulled the ACS file (`count_b08301.R`) ran on 1 December, the evening I wrote
+  the late proposal, and its figures went straight into it. The script was then lost; I rewrote
+  it as `01_get_acs.R`, which reproduces the file exactly.
 - Three proposal figures were over all 33,640 ACS ZCTAs, not my analysis set: median walk share
   1.24% (1.33% on the analysis set), ZCTAs with no walkers 9,758 (6,538), median work from home
   9.71% (9.90%). The proposal's +0.29 uses the full index; the transit-free one gives +0.284.
@@ -127,7 +128,8 @@ limit, as in A5. The list was right, and the next cut if I need one is chart 4.
 The capstone log is `amr_log.csv` in the repository: nine entries (60–68), 1 to 6 December,
 continuing the numbering of my A1–A5 log, which ends at 59. Six are Accept, two Modify, one
 Reject. They were not kept as I went: I wrote them up on 6 December from that week's work, which
-is recent enough to record rather than reconstruct. There are no entries before 1 December. The
-work behind the proposal's figures was not logged, and I have not filled that gap in.
-**[CHECK: what capstone work, if any, happened between 11 and 30 November.]** From here the log
-is kept as I work.
+is recent enough to record rather than reconstruct. There are no entries before 1 December because
+there was no capstone work before then: the proposal was due on 11 November and I submitted it
+late, on 1 December, so the proposal, the data pull and everything in this check-in date from
+1 to 6 December. The proposal's own work that evening was not logged apart from entry 60, and I
+have not filled that in. From here the log is kept as I work.
