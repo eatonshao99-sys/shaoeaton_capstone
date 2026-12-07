@@ -34,17 +34,21 @@ ACS file sat in older folders.
 5. **Chart 2, the headline.** One dot per region, both within-region links, near-default styling,
    drawn from item 4's output. Evidence: below, `chart_code/chart2_headline.py`.
 6. **A copy that runs from a clean clone.** On 6 December I cloned the repository to a new
-   folder, restarted R and ran the test following only the README: identical output (437 regions,
-   +0.284, 39 of 40). Evidence: the README's clean-clone line.
+   folder and ran every step in the README: the R test, chart 2 and both Python checks give
+   output identical to the originals. The test found one gap, a fresh Python without pandas,
+   now covered by `requirements.txt`. Evidence: the README's clean-clone notes.
+
+7. **The density check, in R.** `scripts/03_robustness.R` gives density held constant +0.142
+   (95% +0.124 to +0.159), matching the Python check. It also gives each large region its own
+   interval: 35 of 40 clear zero. Evidence: its output, and the scripts for chart 3 and the density chart.
 
 ![Chart 2](../charts/chart2_headline.png)
 
 **Started and not working.**
 
-7. **The density and New York checks.** Run in Python (`scripts/checks/density_nyc.py`), results
-   in Section 2. Not yet in R, so not yet my official numbers.
-8. **Charts 1 and 3.** Not started; A5's chart code is copied in but not pointed at walk share.
-9. **The essay and the scrolling page.** None of the 2,000 words exist; the page does not exist.
+8. **The New York check.** Python only (`scripts/checks/density_nyc.py`), not yet in R.
+9. **Chart 1.** Not started; A5's chart code is copied in but not pointed at walk share.
+10. **The essay and the scrolling page.** None of the 2,000 words exist; the page does not exist.
 
 ## Section 2: What changed since the proposal
 
@@ -57,8 +61,8 @@ same ZCTAs the A5 link with inactivity is −0.086, and that contrast is what th
 
 **Still falsifiable, and tested once more.** The obvious threat is density: walkability and
 density correlate at +0.78 nationally. My new line was that the claim fails if the
-within-region link drops below +0.10 with density held constant. In Python it is **+0.142**
-(+0.123 to +0.160), positive in 37 of 40 large regions. The claim survives that too, but at
+within-region link drops below +0.10 with density held constant. In R it is **+0.142**
+(+0.124 to +0.159), positive in 37 of 40 large regions. The claim survives that too, but at
 half strength: about half the raw link is shared with density, and the essay will say so.
 
 **New York goes the other way, and my first explanation was wrong.** The cell covering New York
@@ -85,6 +89,10 @@ shifted half a degree.
 - The proposal had not counted regions keeping 20 reliable ZCTAs. It is 27, above my "about 20,"
   so the reliability check runs: +0.234 (+0.051 to +0.398) on 1,230 mostly urban ZCTAs.
 
+**Tool.** Unchanged: the proposal reused the A3 pipeline and `slope_check.R` (R) and A5's chart
+code (Python), and that is what I used. One addition: Git and a GitHub repository, added so that
+someone other than me can run the project.
+
 **Unchanged:** track, audience, form (about 2,000 words, one scrolling page), the three sources.
 
 ## Section 3: What is at risk
@@ -92,8 +100,9 @@ shifted half a degree.
 **Must-have.**
 
 - The essay, about 2,000 words
-- Charts 1 and 3 on walk share, and one chart carrying the limits
-- The density, New York and shifted-grid checks in R, so every number in the essay is mine
+- Chart 1 on walk share, drawing charts 3 and density from the R output, and one chart
+  carrying the limits
+- The New York and shifted-grid checks in R, so every number in the essay is mine
 - The limits on the page: density, New York, 2019 index against 2020–2024 commuting, the urban
   lean of reliable ZCTAs, walkers to transit counted as transit elsewhere
 - **Access for a reader.** The repository is private, so my instructor has to be added as a
@@ -115,7 +124,10 @@ limit, as in A5. The list was right, and the next cut if I need one is chart 4.
 
 ## Section 4: The log
 
-My AMR log covers A1 to A5 and ends at entry 59. It has no capstone entries before 1 December:
-the work behind the proposal's figures was not logged, and I have not reconstructed those
-entries. **[CHECK: what capstone work, if any, happened between 11 and 30 November.]** Capstone
-entries start at entry 60 (the lost ACS script) and continue from there as I work.
+The capstone log is `amr_log.csv` in the repository: nine entries (60–68), 1 to 6 December,
+continuing the numbering of my A1–A5 log, which ends at 59. Six are Accept, two Modify, one
+Reject. They were not kept as I went: I wrote them up on 6 December from that week's work, which
+is recent enough to record rather than reconstruct. There are no entries before 1 December. The
+work behind the proposal's figures was not logged, and I have not filled that gap in.
+**[CHECK: what capstone work, if any, happened between 11 and 30 November.]** From here the log
+is kept as I work.

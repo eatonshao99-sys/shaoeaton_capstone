@@ -15,6 +15,12 @@ Set up 1 December 2026. Question, data and form are in `shaoeaton_proposal.pdf` 
 4. **The test.** `source("scripts/02_falsification_test.R")`. Expected: 437 regions, combined
    within-region r +0.284, 39 of 40 large regions positive. Writes `output/`.
 5. **Chart 2.** `python chart_code/chart2_headline.py output/regions_walkshare.csv charts/chart2_headline.png`
+5b. **Robustness.** `source("scripts/03_robustness.R")`: each large region's own interval, and the
+   density check in R. Expected: 39 of 40 positive, 35 with intervals clear of zero (R run, 6 Dec;
+   36 in the Python reference, as three regions sit within 0.01 of zero); density held constant
+   +0.142 (95% +0.124 to +0.159). Writes `output/large_regions_ci.csv` and `output/density_check.csv`. Then:
+   `python chart_code/chart3_large_regions.py output/large_regions_ci.csv charts/chart3_large_regions.png`
+   `python chart_code/chart_density.py output/density_check.csv charts/chart_density.png`
 6. **Independent checks (optional).** `scripts/checks/`, Python; usage at the top of each file.
 
 **Clean-clone test, 6 Dec 2026:** cloned https://github.com/eatonshao99-sys/shaoeaton_capstone
@@ -22,6 +28,10 @@ to a new folder (`Desktop/capstone_test`), restarted R, ran `02_falsification_te
 +0.284 (95% +0.258 to +0.307), 39 of 40 large regions positive. Identical to the original run.
 Then, after installing `requirements.txt` (a fresh Python lacked pandas), `chart2_headline.py`
 redrew chart 2 from the clone's output: 437 regions, inactivity -0.086, walk share +0.284.
+The Python checks also reproduce from the clone (pandas 3.1.2): `walk_notr.py` (NATWALKIND
+rebuild max difference 7e-15, 28,001 ZCTAs) and `density_nyc.py` (density held constant
++0.142, 95% +0.123 to +0.160, 37 of 40; New York cell -0.367; index spread 0.50, 45% near top).
+Every step in "How to reproduce" except the optional ACS re-pull has now run from a clean clone.
 
 `pipeline/output/stage2_sld_clean.rds` and `stage5_final.rds` are outputs of the A3 pipeline
 (EPA Smart Location Database v3 + CDC PLACES 2025 + Census 2020 crosswalk), rerun in A4 with
