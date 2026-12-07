@@ -4,7 +4,7 @@ FA550 · 6 December 2026 · **Track: Data Story** · Proposal: due 11 November, 
 
 ## Section 1: What exists
 
-Repository (private): https://github.com/eatonshao99-sys/shaoeaton_capstone. I set the project
+Repository (public): https://github.com/eatonshao99-sys/shaoeaton_capstone. I set the project
 up on 1 December; before that the capstone had no folder, and the reused A3–A5 pieces and the
 ACS file sat in older folders.
 
@@ -22,8 +22,8 @@ ACS file sat in older folders.
    27,712 have a usable walk share, 3,128 have a walk-count CV ≤ 0.30. Evidence:
    `scripts/checks/verify_acs.py`, and 3,128 recomputed in R.
 4. **The falsification test.** `scripts/02_falsification_test.R` runs end to end, rebuilding the
-   transit-free index (check against the pipeline: difference 0). An independent Python run gives
-   the same counts and estimates. R output:
+   transit-free index (check against the pipeline: difference 0). An independent Python run
+   (`scripts/checks/ftest.py`) gives the same counts and estimates. R output:
    ```
    [all usable ZCTAs, regions with 20+] regions: 437, ZCTAs: 23912
      combined within-region r, walk share, by ZCTA count: +0.284  95% +0.258 to +0.307
@@ -40,15 +40,21 @@ ACS file sat in older folders.
 
 7. **The density check, in R.** `scripts/03_robustness.R` gives density held constant +0.142
    (95% +0.124 to +0.159), matching the Python check. It also gives each large region its own
-   interval: 35 of 40 clear zero. Evidence: its output, and the scripts for chart 3 and the density chart.
+   interval: 35 of 40 clear zero. Evidence: `output/density_check.csv`, `output/large_regions_ci.csv`.
+8. **Chart 3 and the density chart.** Both drawn from item 7's R output with
+   `chart_code/chart3_large_regions.py` and `chart_code/chart_density.py`. Evidence: below.
 
-![Chart 2](../charts/chart2_headline.png)
+![Chart 2: the headline](../charts/chart2_headline.png){width=72%}
+
+![Chart 3: the 40 large regions](../charts/chart3_large_regions.png){width=58%}
+
+![The density chart](../charts/chart_density.png){width=85%}
 
 **Started and not working.**
 
-8. **The New York check.** Python only (`scripts/checks/density_nyc.py`), not yet in R.
-9. **Chart 1.** Not started; A5's chart code is copied in but not pointed at walk share.
-10. **The essay and the scrolling page.** None of the 2,000 words exist; the page does not exist.
+9. **The New York check.** Python only (`scripts/checks/density_nyc.py`), not yet in R.
+10. **Chart 1.** Not started; A5's chart code is copied in but not pointed at walk share.
+11. **The essay and the scrolling page.** None of the 2,000 words exist; the page does not exist.
 
 ## Section 2: What changed since the proposal
 
@@ -90,38 +96,46 @@ shifted half a degree.
 - The proposal had not counted regions keeping 20 reliable ZCTAs. It is 27, above my "about 20,"
   so the reliability check runs: +0.234 (+0.051 to +0.398) on 1,230 mostly urban ZCTAs.
 
+**Scope.** *Was:* five charts (1 the national pattern, 2 the headline, 3 the 40 large regions,
+4 a map of reliable ZCTAs, 5 a "find your metro" lookup), plus repairing Pennsylvania. *Now:*
+the lookup and the Pennsylvania repair are cut, the map is the next cut, chart 3 became a
+forest plot with each region's own interval, and a density chart was added. *What forced it:*
+the late start, which left about two weeks for everything, and the density check, which the
+essay now has to show rather than mention.
+
 **Tool.** Unchanged: the proposal reused the A3 pipeline and `slope_check.R` (R) and A5's chart
 code (Python), and that is what I used. One addition: Git and a GitHub repository, added so that
 someone other than me can run the project.
 
-**Unchanged:** track, audience, form (about 2,000 words, one scrolling page), the three sources.
+**Unchanged:** track, audience, the form itself (about 2,000 words on one scrolling page), the
+three sources.
 
 ## Section 3: What is at risk
 
 **Must-have.**
 
 - The essay, about 2,000 words
-- Chart 1 on walk share, drawing charts 3 and density from the R output, and one chart
-  carrying the limits
+- One chart carrying the limits
 - The New York and shifted-grid checks in R, so every number in the essay is mine
 - The limits on the page: density, New York, 2019 index against 2020–2024 commuting, the urban
   lean of reliable ZCTAs, walkers to transit counted as transit elsewhere
-- **Access for a reader.** The repository is private, so my instructor has to be added as a
-  collaborator before the final. The clean-clone test ran on my own laptop; a run on a lab
-  machine would rule out anything installed only there.
 
 **Nice-to-have.**
 
+- Chart 1, the national pattern, which one sentence can carry if it has to; first to drop
+- A clean-clone run on a lab machine. The repository is public and already runs from a clean
+  clone on my laptop; another machine would rule out anything installed only there
 - Chart 4, the map of reliable ZCTAs
 - Styling beyond defaults
 
 **Least confident: the writing.** None of it exists, and on this track the writing is the work.
-*Fallback:* 1,200 words and three charts (1, 2 and the limits chart), keeping the test result,
-the contrast with inactivity, the density check and the limits.
+*Fallback:* 1,200 words and the four charts that exist or nearly do (2, 3, density and the
+limits chart), dropping chart 1 and keeping the test result, the contrast with inactivity, the
+density check and the limits.
 
 **The cut list, revisited.** Both items are cut. The "find your metro" lookup was a whole chart
 and a searchable table. The Pennsylvania repair was up to two days; Pennsylvania stays a stated
-limit, as in A5. The list was right, and the next cut if I need one is chart 4.
+limit, as in A5. The list was right, and the next cuts if I need them are chart 4, then chart 1.
 
 ## Section 4: The log
 
