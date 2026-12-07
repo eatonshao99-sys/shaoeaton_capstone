@@ -1,11 +1,12 @@
 # Capstone Check-in — Eaton Shao
 
-FA550 · 5 December 2026 · **Track: Data Story** · Proposal: 11 November
+FA550 · 6 December 2026 · **Track: Data Story** · Proposal: 11 November
 
 ## Section 1: What exists
 
-Everything is in `Documents/shaoeaton_capstone/` on my laptop, set up on 1 December. Before
-that the capstone had no folder: the reused A3–A5 pieces and the ACS file sat in older folders.
+Repository (private): https://github.com/eatonshao99-sys/shaoeaton_capstone. I set the project
+up on 1 December; before that the capstone had no folder, and the reused A3–A5 pieces and the
+ACS file sat in older folders.
 
 **Working.**
 
@@ -32,15 +33,18 @@ that the capstone had no folder: the reused A3–A5 pieces and the ACS file sat 
    ```
 5. **Chart 2, the headline.** One dot per region, both within-region links, near-default styling,
    drawn from item 4's output. Evidence: below, `chart_code/chart2_headline.py`.
+6. **A copy that runs from a clean clone.** On 6 December I cloned the repository to a new
+   folder, restarted R and ran the test following only the README: identical output (437 regions,
+   +0.284, 39 of 40). Evidence: the README's clean-clone line.
 
 ![Chart 2](../charts/chart2_headline.png)
 
 **Started and not working.**
 
-6. **The density and New York checks.** Run in Python on 5 December, results in Section 2. Not
-   yet in R, so not yet my official numbers.
-7. **Charts 1 and 3.** Not started; A5's chart code is copied in but not pointed at walk share.
-8. **The essay and the scrolling page.** None of the 2,000 words exist; the page does not exist.
+7. **The density and New York checks.** Run in Python (`scripts/checks/density_nyc.py`), results
+   in Section 2. Not yet in R, so not yet my official numbers.
+8. **Charts 1 and 3.** Not started; A5's chart code is copied in but not pointed at walk share.
+9. **The essay and the scrolling page.** None of the 2,000 words exist; the page does not exist.
 
 ## Section 2: What changed since the proposal
 
@@ -61,7 +65,7 @@ half strength: about half the raw link is shared with density, and the essay wil
 City and northern New Jersey (309 ZCTAs) has a link of −0.37. I guessed that walking to transit
 is recorded as transit. The data says no: walkability is also negatively linked to transit share
 (−0.31) and to walk-plus-transit share (−0.35) there. What I found instead is that the index
-runs out of range in New York: its spread is half the national spread, and 44% of New York
+runs out of range in New York: its spread is half the national spread, and 45% of New York
 ZCTAs sit near its top. This is my reading, not a tested result, and it goes in the essay as a
 limit of the measure.
 
@@ -92,9 +96,9 @@ shifted half a degree.
 - The density, New York and shifted-grid checks in R, so every number in the essay is mine
 - The limits on the page: density, New York, 2019 index against 2020–2024 commuting, the urban
   lean of reliable ZCTAs, walkers to transit counted as transit elsewhere
-- **A copy someone else can open.** The project is on my laptop only, with no repository or
-  shared link, so nobody but me can run it today. I will share it as a zipped folder or a
-  repository before the final and test it from a clean copy on another machine.
+- **Access for a reader.** The repository is private, so my instructor has to be added as a
+  collaborator before the final. The clean-clone test ran on my own laptop; a run on a lab
+  machine would rule out anything installed only there.
 
 **Nice-to-have.**
 

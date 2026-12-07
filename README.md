@@ -5,7 +5,9 @@ Set up 1 December 2026. Question, data and form are in `shaoeaton_proposal.pdf` 
 ## How to reproduce
 
 1. **Software.** R (tested on 4.5) with the `jsonlite` package; `data.table` is optional and
-   only speeds up reading. Python 3 with `pandas`, `numpy`, `scipy` and `matplotlib`.
+   only speeds up reading. Python 3 with `pandas`, `numpy`, `scipy` and `matplotlib`:
+   `python -m pip install -r requirements.txt` (the clean-clone test found them missing on a
+   fresh Python, so install them first).
 2. **Open R in this folder** (or `setwd()` to it). Every script uses paths relative to here.
 3. **ACS data (optional).** `data/acs2024_b08301_zcta.csv` is included. To re-pull it, put
    `CENSUS_API_KEY=your_key` in your `.Renviron` (never commit it), restart R, and run
@@ -14,6 +16,12 @@ Set up 1 December 2026. Question, data and form are in `shaoeaton_proposal.pdf` 
    within-region r +0.284, 39 of 40 large regions positive. Writes `output/`.
 5. **Chart 2.** `python chart_code/chart2_headline.py output/regions_walkshare.csv charts/chart2_headline.png`
 6. **Independent checks (optional).** `scripts/checks/`, Python; usage at the top of each file.
+
+**Clean-clone test, 6 Dec 2026:** cloned https://github.com/eatonshao99-sys/shaoeaton_capstone
+to a new folder (`Desktop/capstone_test`), restarted R, ran `02_falsification_test.R`: 437 regions,
++0.284 (95% +0.258 to +0.307), 39 of 40 large regions positive. Identical to the original run.
+Then, after installing `requirements.txt` (a fresh Python lacked pandas), `chart2_headline.py`
+redrew chart 2 from the clone's output: 437 regions, inactivity -0.086, walk share +0.284.
 
 `pipeline/output/stage2_sld_clean.rds` and `stage5_final.rds` are outputs of the A3 pipeline
 (EPA Smart Location Database v3 + CDC PLACES 2025 + Census 2020 crosswalk), rerun in A4 with
