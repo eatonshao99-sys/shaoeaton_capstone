@@ -21,6 +21,15 @@ Set up 1 December 2026. Question, data and form are in `shaoeaton_proposal.pdf` 
    +0.142 (95% +0.124 to +0.159). Writes `output/large_regions_ci.csv` and `output/density_check.csv`. Then:
    `python chart_code/chart3_large_regions.py output/large_regions_ci.csv charts/chart3_large_regions.png`
    `python chart_code/chart_density.py output/density_check.csv charts/chart_density.png`
+5c. **The check-in's must-haves, in R.** `source("scripts/04_shifted_grid.R")` (regions moved half a
+   degree; expected from the Python reference: 424 regions, +0.279, 36 of 37 large positive, density held
+   +0.141) and `source("scripts/05_new_york.R")` (New York cell links, and a test of the "index runs out
+   of range" reading). `source("scripts/06_join.R")` reproduces the ACS join figures below in R. Each
+   script's header lists the figures it should print. Writes `output/shifted_grid.csv`,
+   `regions_shifted.csv`, `new_york.csv` and `top_band_regions.csv`. Then:
+   `python chart_code/chart_limits.py output charts/chart_limits.png`
+5d. **The page.** `python story/build.py` turns `story/story.md` and the charts into `docs/index.html`,
+   which GitHub Pages serves (Settings -> Pages -> main, /docs). Rebuild and commit after every edit.
 6. **Independent checks (optional).** `scripts/checks/`, Python; usage at the top of each file.
 
 **Clean-clone test, 6 Dec 2026:** cloned https://github.com/eatonshao99-sys/shaoeaton_capstone

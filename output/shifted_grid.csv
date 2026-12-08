@@ -1,0 +1,7 @@
+"grid","measure","r","lo","hi","regions","zctas","large","positive_large"
+"original","walkability ~ walk share",0.284035560386237,0.258135085950773,0.307071242387634,437,23912,40,39
+"original","walkability ~ walk share, commuter-weighted",0.28877966302141,0.225561877079327,0.336861937415341,437,23912,40,38
+"original","walkability ~ walk share, density held constant",0.141950242780593,0.123859572648846,0.158977912200752,437,23912,40,37
+"shifted half a degree","walkability ~ walk share",0.278541254707487,0.255177113453244,0.301443049057128,424,23688,37,36
+"shifted half a degree","walkability ~ walk share, commuter-weighted",0.284047026631661,0.217689821687005,0.33629701822596,424,23688,37,35
+"shifted half a degree","walkability ~ walk share, density held constant",0.140542371341876,0.116131642138941,0.161739669176941,424,23688,37,32
