@@ -15,6 +15,10 @@
 # 3. NEW, 7 Dec: a test of the check-in's reading that the index "runs out of range" in New York.
 #    If it did, (a) the link inside the New York cell should recover among ZCTAs below the top
 #    band, and (b) in other large regions the link should fade among ZCTAs in the top band.
+# 4. NEW, 9 Dec: the same question nationally. Outside New York, walkers to transit are also
+#    counted as transit. Combined within-region link between walkability and walk-plus-transit
+#    share, across all regions with 20+ ZCTAs (weighted by ZCTA count, 2,000 resamples of whole
+#    regions, seed 1), as in 03. Port of the walk+transit line of density_nyc.py.
 #
 # Python reference. Parts 1-2 (density_nyc.py, clean clone, 6 Dec): walk share -0.367, transit
 # share -0.309, walk-plus-transit -0.350; spread 0.50 of national; 45% in the top band.
@@ -24,8 +28,12 @@
 # So the reading fails both ways: New York is negative even where the index has room, and the
 # index does not stop working at the top anywhere else. No resampling here: every figure should
 # match exactly.
+# Part 4 (density_nyc.py, 9 Dec): 437 regions, 23,912 ZCTAs; walkability ~ walk-plus-transit share
+# +0.328 (95% +0.300 to +0.353), positive in 39 of 40 large regions. The point estimate and counts
+# should match exactly; the interval can differ in the third decimal (different random resamples).
 #
-# Writes output/new_york.csv (the part 1 links) and output/top_band_regions.csv (part 3b).
+# Writes output/new_york.csv (the part 1 links), output/top_band_regions.csv (part 3b) and
+# output/walk_transit_national.csv (part 4).
 
 u   <- read.csv("output/walkshare_zcta.csv", colClasses = c(ZCTA = "character"))
 u   <- u[!is.na(u$WALK_NOTR) & !is.na(u$WS), ]
@@ -72,3 +80,21 @@ cat(sprintf("(b) Other large regions with 20+ top-band ZCTAs: %d | link in the b
             nrow(B), sum(B$r_top > 0), median(B$r_top), median(B$r_below, na.rm = TRUE)))
 cat(sprintf("\nReading 'the index runs out of range' supported: %s\n",
             sp(lo$WALK_NOTR, lo$WS) > 0 && median(B$r_top) < median(B$r_below, na.rm = TRUE)))
+
+# ---- 4. Walk-plus-transit nationally ----
+nc  <- table(u$CELL)
+k   <- u[u$CELL %in% names(nc)[nc >= 20], ]
+W <- do.call(rbind, lapply(split(k, k$CELL), function(z)
+  data.frame(CELL = z$CELL[1], n = nrow(z), r_ws = sp(z$WALK_NOTR, z$WS), r_wts = sp(z$WALK_NOTR, z$WTS))))
+W <- W[!is.na(W$r_ws) & !is.na(W$r_wts), ]
+comb <- function(r, w) sum(r * w) / sum(w)
+set.seed(1)
+bt <- replicate(2000, { z <- W[sample(nrow(W), replace = TRUE), ]; comb(z$r_wts, z$n) })
+bigW <- W[W$n >= 100, ]
+T4 <- data.frame(measure = "walkability ~ walk-plus-transit share", regions = nrow(W), zctas = sum(W$n),
+                 r = comb(W$r_wts, W$n), lo = quantile(bt, .025), hi = quantile(bt, .975),
+                 large = nrow(bigW), positive_large = sum(bigW$r_wts > 0), row.names = NULL)
+write.csv(T4, "output/walk_transit_national.csv", row.names = FALSE)
+cat(sprintf("\n4. Nationally, %d regions, %d ZCTAs: walkability ~ walk-plus-transit share %+.3f (95%% %+.3f to %+.3f) | positive in %d of %d large\n",
+            T4$regions, T4$zctas, T4$r, T4$lo, T4$hi, T4$positive_large, T4$large))
+cat(sprintf("   (walk share alone on the same regions: %+.3f)\n", comb(W$r_ws, W$n)))

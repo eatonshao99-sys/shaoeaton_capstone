@@ -9,6 +9,7 @@ __pycache__/
 # Throwaway copies written by the Python checks
 walk_notr_py.csv
 regions_py.csv
+walkshare_zcta_py.csv
 
 # A separate empty repository created by mistake; delete the folder
 FA550 Capstone Final/

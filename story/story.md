@@ -1,41 +1,73 @@
-# [Title: the claim in a few words]
+# What a walkability score can and can't see
 
-> WRITE: a one-sentence subtitle (dek) under the title. Name the contrast: walkability tracks how people get to work, not whether they are active.
+*Neighborhoods with higher walkability scores send more people to work on foot. Federal inactivity estimates were not designed to answer whether those neighborhoods are more physically active overall.*
 
-> WRITE: Opening, about 150 words. The claim first, with its number, in the first two sentences. Inside a region, places that score as more walkable have more people walking to work (+0.28, positive in 39 of the 40 largest regions), but on the same places the index says almost nothing about physical inactivity (−0.09). Then why a reader should care: walkability scores are used as a health measure.
+The original question behind this project was whether more walkable neighborhoods have more physically active residents. The most obvious measure available was the CDC's estimate of physical inactivity, but that measure counts only leisure-time activity, so a walk to work does not count, and it is modelled from who lives in a place rather than how the place is built. This project asks a more direct question: within the same region, do neighborhoods with higher walkability scores have more people walking to work? The answer is yes. Combined across all regions, the relationship is +0.28, and it is positive in 39 of the 40 largest regions. By contrast, the inactivity estimate changes little with walkability (−0.09), which is what would be expected from a measure that does not describe the built environment.
 
-> WRITE: What this is not, about 120 words. The skeptical reader is here: someone who reads "walkable places have more walkers" as "walkability makes people healthier", or as "build sidewalks and people will walk". Say plainly the piece shows neither. Name the timing gap here, not at the bottom: the index is from 2019 and the commuting data is 2020–2024, years when about one worker in ten (median 9.9%) worked from home. Before writing the inactivity half, check how CDC PLACES produces its inactivity estimate; if it is modelled mostly from demographics, say so here, because it limits what the −0.09 can mean.
+## What this is not
 
-## [Heading: the test, as set in advance]
+Some conclusions are beyond what these data can support. The first is a causal one: that walkable neighborhoods cause people to walk to work. People who prefer walking may also be more likely to live in places where walking is easier, and this analysis cannot separate those effects.
 
-> WRITE: about 180 words. The test was set in the proposal before the data was joined: the claim fails if the combined interval includes zero or fewer than 30 of the 40 large regions are positive. Result +0.284 (95% +0.258 to +0.307), 39 of 40. Explain "inside a region" in one sentence a non-specialist can follow: comparing neighbourhoods with their neighbours, not New York with rural Kansas. Then point the reader at the chart: one dot per region, how to read the two axes.
+The second concerns timing. The walkability scores describe neighborhoods as they existed in 2019, while the commuting data come from 2020 to 2024, when the pandemic changed how many people travelled to work. In the typical neighborhood in this study, roughly one in ten workers worked from home. Because the walk-share measure only includes people who commuted, those workers are excluded from the calculation entirely.
 
-![Inside regions, walking to work tracks walkability; modelled inactivity does not](charts/chart2_headline.png)
+The claim here is therefore narrower, but more defensible: within the same region, neighborhoods with higher walkability scores tend to have higher rates of walking to work.
 
-## [Heading: region by region]
+## The test, as set in advance
 
-> WRITE: about 150 words. The 40 largest regions, each with its own interval: 35 clear zero, 39 positive. One goes the other way, and it is the most famous walking city in the country. Hand off to the New York section later rather than explaining it here.
+Before the within-region test was run, the proposal defined what would count as failure. The relationship would be rejected if the combined 95% interval included zero, or if fewer than 30 of the 40 largest regions showed a positive association.
+
+The result cleared those thresholds comfortably. The combined rank correlation was +0.284, with a 95% interval from +0.258 to +0.307. Thirty-nine of the 40 large regions were positive. By the standard set before the analysis began, the finding passed.
+
+Each region's result counts in proportion to its number of neighborhoods, so every neighborhood carries equal weight in the national summary. The proposal planned to weight neighborhoods by how many people commute from them instead; that version gives +0.289 (95% +0.226 to +0.337), with 38 of the 40 regions positive, and passes the same test. I lead with neighborhood counts because the density, shifted-grid and New York checks below treat every neighborhood the same way, so their results can be compared directly with this one.
+
+The comparison is also narrower than a national ranking. "Within a region" means comparing neighborhoods to nearby neighborhoods, not comparing New York to rural Kansas. The regions are grid squares one degree on a side, roughly 70 miles across. The question is whether places that score as more walkable than their neighbors also send more people to work on foot.
+
+The chart below shows every region. Each dot is one region, sized by how many neighborhoods it holds. The vertical axis shows how strongly walkability tracks walking to work inside that region; the horizontal axis shows how strongly it tracks physical inactivity in the same neighborhoods. Hovering over a dot reveals the region and both numbers. Nearly all the dots sit above zero, so the pattern appears almost everywhere rather than in a few exceptional places, while they scatter on both sides of the vertical line for inactivity.
+
+[[chart2_interactive]]
+
+## Region by region
+
+A national average can hide regional differences, so the next chart examines the 40 largest regions separately, with a 95% interval for each. These intervals come from resampling neighborhoods (ZCTAs) within each region. Thirty-nine of the 40 regions have positive estimates. In 35, the entire interval lies above zero; in four more, the estimate is positive but the interval still includes zero. The median estimate is +0.33, and the strongest exceed +0.6.
+
+Only one region shows a clear negative relationship: −0.37 (95% interval −0.47 to −0.26). This is not a small or noisy case. The region contains New York City and northern New Jersey, includes 309 neighborhoods, and has a relatively narrow interval. Because the estimate is both large and precise, it deserves closer examination in a later section.
 
 ![In 39 of 40 large regions, walking to work rises with walkability](charts/chart3_large_regions.png)
 
-## [Heading: the density objection]
+## The density objection
 
-> WRITE: about 180 words. The obvious objection: walkable places are dense places (they correlate at +0.78), so maybe the index is just measuring density. The bar set at the check-in: the claim fails if the link falls below +0.10 with density held constant. It is +0.142 (+0.124 to +0.159): it survives, at half strength. Say what "held constant" means in a sentence. Say the honest version: about half of what the index picks up is density.
+A common objection is that walkability is really just density by another name. The two are closely related: across all neighborhoods in the dataset, their correlation is +0.78. Dense areas place homes, jobs, and services closer together, so a link between walkability and walking could simply reflect population density.
+
+To test this, I set a bar at the check-in: the claim would fail if the relationship fell below +0.10 after holding density constant. In plain terms, this means comparing neighborhoods within the same region that are similarly dense and asking whether the more walkable ones still have higher rates of walking to work.
+
+They do, although the relationship is weaker. The estimate falls from +0.28 to +0.14 (95% interval +0.12 to +0.16) and remains positive in 37 of the 40 largest regions. It clears the bar, but at roughly half strength. Density explains part of the connection, but not all of it. What accounts for the remainder cannot be determined from these data alone.
 
 ![Holding density constant halves the walkability link, but does not erase it](charts/chart_density.png)
 
-## [Heading: where the claim stops]
+## Where the claim stops
 
-> WRITE: about 200 words, around the limits chart. Two checks the claim passes: moving every region boundary half a degree, so cities cut in two by a grid line are joined up (+0.279, 36 of 37 large regions positive; the density-held link +0.141 — confirm both from the R run of 04_shifted_grid.R before quoting), and restricting to the 1,230 ZCTAs whose walking counts are precise (+0.234, interval +0.051 to +0.398, mostly urban). The grid cells are not metro areas; name that once. Pennsylvania stays a stated gap, as in A5.
+The regions in this study are grid squares rather than metropolitan areas, so some cities are split by a boundary. To test whether that matters, I shifted every boundary half a degree north and east and repeated the analysis. The result changed little: +0.279 instead of +0.284, positive in 36 of 37 large regions. With density held constant, the estimate was +0.141, still above the bar set at the check-in.
+
+A second check keeps only the 1,230 neighborhoods whose walking estimates are precise enough to stand on their own, spread across 27 regions. The relationship remains positive (+0.234), although the interval is wider (+0.051 to +0.398). Because these neighborhoods are disproportionately urban, this check says less about rural areas.
+
+The chart below summarizes every national robustness test. All of them remain above the bar. The only major exception appears within a single large region, not in the national results. Two states are missing almost entirely: Pennsylvania and Kentucky collected too little of the 2023 health survey used to estimate inactivity, leaving roughly 2,400 neighborhoods outside the analysis. Whether including them would strengthen or weaken the relationship is unknown.
 
 ![The link holds under every whole-country check, and fails in New York](charts/chart_limits.png)
 
-## [Heading: New York]
+## New York
 
-> WRITE: about 150 words. The New York City / northern New Jersey cell: −0.37 across 309 ZCTAs. Two explanations tested and both fail. Walkers to transit counted as transit: no, walkability is also negative against transit share (−0.31) and walk-plus-transit share (−0.35). The index running out of range: no, the link is still negative among New York ZCTAs below the top band (−0.29), and in 19 of 20 other large regions the link stays positive among top-band ZCTAs. Confirm all of these from the R run of 05_new_york.R. End on the boundary: "I do not know why New York goes the other way; here is what would find out." Name the next test.
+One large region stands out from the rest. In the area containing New York City and northern New Jersey, the relationship is negative rather than positive: −0.37 across 309 neighborhoods. I tested two possible explanations, and neither fit the data.
 
-## [Heading: what it means]
+One possibility is that residents who walk to train stations are counted as transit commuters rather than walkers. If so, walkability should be positively related to transit use instead. It is not. The relationship is negative for transit commuting alone (−0.31) and for walking and transit combined (−0.35).
 
-> WRITE: about 100 words. Back to the reader. A walkability score is a fair guide to how people get to work in a place, compared with its neighbours. It is a poor stand-in for how active they are. One sentence on what you would do with three more weeks.
+A second possibility is that the index reaches a ceiling in New York, where nearly half of neighborhoods score near the national maximum. If that were the explanation, the relationship should become positive once the highest-scoring neighborhoods are removed. It does not: the estimate remains negative (−0.29), and 19 of the 20 other large regions with enough top-scoring neighborhoods to test stay positive even at the top of the scale.
 
-[Sources: EPA Smart Location Database v3 (walkability without its transit component; density D1B); CDC PLACES 2025 (physical inactivity); ACS 2020–2024 five-year estimates, table B08301 (means of transport to work).]
+I do not know why New York differs from the national pattern. One clue is that, within this region, walkability and density move in opposite directions (−0.30), whereas nationally they rise together (+0.78). The next step would be to examine which components of the walkability index drive that difference.
+
+## What the score is good for
+
+A walkability score appears to do one job reasonably well. Within the same region, neighborhoods with higher scores tend to have higher rates of walking to work. That relationship survived the proposal's test, remained positive after density was held constant, and changed little when the map boundaries were shifted.
+
+The score does not answer every question about health. The inactivity measures used here are based on who lives in a neighborhood, not how it is laid out, and they do not show the same consistent pattern. Answering whether walkability changes how active people are would require activity data that are directly observed rather than modelled.
+
+[Sources: EPA Smart Location Database v3 (walkability without its transit component; density D1B); CDC PLACES 2025 (no leisure-time physical activity, 2023 BRFSS; modelled by multilevel regression and poststratification — [methodology](https://www.cdc.gov/places/methodology), [release notes](https://www.cdc.gov/places/current-release-notes/), accessed 9 December 2026); ACS 2020–2024 five-year estimates, table B08301 (means of transport to work).]

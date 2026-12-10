@@ -8,7 +8,9 @@ From the capstone folder:
     python story/build.py
 
 Charts are referenced in story.md as ![alt text](charts/name.png), relative to the capstone folder;
-the build copies each one it finds into docs/charts/. Lines starting "> WRITE:" are drafting notes:
+the build copies each one it finds into docs/charts/. A line holding only [[chart2_interactive]] becomes
+the hover version of chart 2 (story/interactive.py), drawn from output/regions_walkshare.csv.
+Lines starting "> WRITE:" are drafting notes:
 they render as yellow boxes so they cannot be missed, and the build lists how many remain.
 Needs the markdown package (requirements.txt).
 """
@@ -19,6 +21,9 @@ import shutil
 import sys
 
 import markdown
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import interactive
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "story" / "story.md", ROOT / "docs"
@@ -40,6 +45,9 @@ todo = len(re.findall(r"^> WRITE:", text, re.M))
 body = markdown.markdown(text, extensions=["tables", "footnotes", "attr_list"])
 body = re.sub(r"<blockquote>\s*<p>WRITE:", '<blockquote class="todo"><p>WRITE:', body)
 body = re.sub(r"<p>(<img [^>]+>)</p>", r'<figure>\1</figure>', body)
+if "[[chart2_interactive]]" in body:
+    body = body.replace("<p>[[chart2_interactive]]</p>",
+                        interactive.chart2(ROOT / "output" / "regions_walkshare.csv"))
 
 page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -69,6 +77,7 @@ page = f"""<!DOCTYPE html>
   .footnote, footer {{ font: .8rem/1.5 system-ui, sans-serif; color: var(--ink2); }}
   footer {{ border-top: 1px solid var(--rule); margin-top: 3em; padding-top: 1em; }}
   @media (max-width: 800px) {{ figure {{ margin: 2em 0; }} }}
+{interactive.CSS}
 </style>
 </head>
 <body>

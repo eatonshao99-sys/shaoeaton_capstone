@@ -1,6 +1,7 @@
 # Independent Python run of the proposal's falsification test, to check 02_falsification_test.R.
 # Run walk_notr.py first, then from the capstone folder:
 #   python scripts/checks/ftest.py chart_code pipeline/output/stage5_final.rds data/acs2024_b08301_zcta.csv walk_notr_py.csv
+# Writes regions_py.csv and walkshare_zcta_py.csv (the ZCTA table, same columns as 02's output/walkshare_zcta.csv).
 import sys
 sys.path.insert(0, sys.argv[1])
 from read_rds import read_rds
@@ -17,6 +18,8 @@ w = pd.read_csv(sys.argv[4], dtype={"ZCTA":str})
 d = s.merge(w, on="ZCTA").merge(a[["ZCTA","DENOM","WS","CV"]], on="ZCTA")
 u = d[d.WS.notna()].copy()
 print("usable:", len(u))
+# Same columns as 02's output/walkshare_zcta.csv, so shifted_grid.py and new_york_ceiling.py can run without R.
+u[["ZCTA","CELL","LAT","LON","WALK_NOTR","NATWALKIND","D1B","LPA","WS","DENOM","CV"]].to_csv("walkshare_zcta_py.csv", index=False)
 from scipy.stats import spearmanr
 print("national Spearman WALK_NOTR vs WS: %+.3f | NATWALKIND vs WS: %+.3f" % (spearmanr(u.WALK_NOTR,u.WS).correlation, spearmanr(u.NATWALKIND,u.WS).correlation))
 def wcorr(x,y,wt):

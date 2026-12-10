@@ -23,14 +23,15 @@ Set up 1 December 2026. Question, data and form are in `shaoeaton_proposal.pdf` 
    `python chart_code/chart_density.py output/density_check.csv charts/chart_density.png`
 5c. **The check-in's must-haves, in R.** `source("scripts/04_shifted_grid.R")` (regions moved half a
    degree; expected from the Python reference: 424 regions, +0.279, 36 of 37 large positive, density held
-   +0.141) and `source("scripts/05_new_york.R")` (New York cell links, and a test of the "index runs out
-   of range" reading). `source("scripts/06_join.R")` reproduces the ACS join figures below in R. Each
+   +0.141) and `source("scripts/05_new_york.R")` (New York cell links, a test of the "index runs out
+   of range" reading, and walk-plus-transit nationally: +0.328, 39 of 40). `source("scripts/06_join.R")` reproduces the ACS join figures below in R. Each
    script's header lists the figures it should print. Writes `output/shifted_grid.csv`,
-   `regions_shifted.csv`, `new_york.csv` and `top_band_regions.csv`. Then:
+   `regions_shifted.csv`, `new_york.csv`, `top_band_regions.csv` and `walk_transit_national.csv`. Then:
    `python chart_code/chart_limits.py output charts/chart_limits.png`
 5d. **The page.** `python story/build.py` turns `story/story.md` and the charts into `docs/index.html`,
    which GitHub Pages serves (Settings -> Pages -> main, /docs). Rebuild and commit after every edit.
-6. **Independent checks (optional).** `scripts/checks/`, Python; usage at the top of each file.
+6. **Independent checks (optional).** `scripts/checks/`, Python; usage at the top of each file. To
+   reproduce every number without R, see "Python route" below.
 
 **Clean-clone test, 6 Dec 2026:** cloned https://github.com/eatonshao99-sys/shaoeaton_capstone
 to a new folder (`Desktop/capstone_test`), restarted R, ran `02_falsification_test.R`: 437 regions,
@@ -46,6 +47,38 @@ Every step in "How to reproduce" except the optional ACS re-pull has now run fro
 (EPA Smart Location Database v3 + CDC PLACES 2025 + Census 2020 crosswalk), rerun in A4 with
 byte-identical results. They are included rather than rebuilt here, because the raw inputs
 are about 1.5 GB.
+
+## Python route (no R needed)
+
+Every number in the essay can be reproduced without R. R is the official run (steps 4-5c above);
+these Python scripts are an independent second implementation, and they agree with it: same
+counts and point estimates, intervals within the third decimal (different random resamples).
+Tested from scratch on 9 Dec 2026: the Python ZCTA table matches R's `output/walkshare_zcta.csv`
+on all 27,712 rows (largest difference about 1e-13).
+
+Install once with `python -m pip install -r requirements.txt`, then run from the capstone folder,
+in this order. Steps 1-2 write `walk_notr_py.csv`, `walkshare_zcta_py.csv` and `regions_py.csv`
+into the folder you run from; they are scratch files and are not committed.
+
+| Step | Command | Reproduces | Should print |
+|---|---|---|---|
+| 1 | `python scripts/checks/walk_notr.py chart_code pipeline/output/stage2_sld_clean.rds data/zcta_blkgrp_pieces.txt pipeline/output/stage5_final.rds` | the transit-free index (`WALK_NOTR`); R: `02` | NATWALKIND rebuild max difference ~7e-15; 28,001 ZCTAs |
+| 2 | `python scripts/checks/ftest.py chart_code pipeline/output/stage5_final.rds data/acs2024_b08301_zcta.csv walk_notr_py.csv` | the falsification test and reliable-only check; R: `02` | 437 regions, +0.284; commuter-weighted +0.289; 39 of 40 positive; reliable only 27 regions, 1,230 ZCTAs |
+| 3 | `python scripts/checks/density_nyc.py chart_code pipeline/output/stage5_final.rds data/acs2024_b08301_zcta.csv walk_notr_py.csv` | density held constant and the New York links; R: `03`, `05` | density held +0.142; New York -0.367, transit -0.309 |
+| 4 | `python scripts/checks/shifted_grid.py walkshare_zcta_py.csv` | the shifted grid; R: `04` | 424 regions, +0.279, 36 of 37 positive, density held +0.141 |
+| 5 | `python scripts/checks/new_york_ceiling.py walkshare_zcta_py.csv` | the "index runs out of range" test; R: `05` | New York below the top band -0.293; 19 of 20 other regions positive in the band |
+| 6 | `python scripts/checks/verify_acs.py chart_code pipeline/output/stage5_final.rds data/acs2024_b08301_zcta.csv` | the ACS join figures; R: `06` | 27,999 of 28,001 matched; 27,712 usable; +0.290 |
+
+What the Python route does not cover:
+
+- **The ACS download.** `scripts/01_get_acs.R` is R only. The downloaded file is included in `data/`,
+  so neither route needs to re-pull it.
+- **Reading `.rds` files.** Python reads the two stage files through `chart_code/read_rds.py`, a
+  hand-written reader from A5, not a published package. Step 1's 7e-15 match against R's stored
+  NATWALKIND is the check that the reader works.
+- **Rebuilding the stage files.** `stage2_sld_clean.rds` and `stage5_final.rds` come from the A3
+  pipeline (see "Where each file came from"); neither route rebuilds them from the raw EPA and CDC files.
+- **The charts** read the R outputs committed in `output/`, not the Python scratch files.
 
 ## Run from here
 
