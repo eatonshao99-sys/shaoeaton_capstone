@@ -1,9 +1,64 @@
 # Reproducing the analysis
 
-Full detail behind the short version in [README.md](README.md): every step with its expected output,
-the Python route, where each file came from, and the checks run on the data.
+Three commands reproduce everything. Each one checks its own results and tells you if anything
+is off.
 
-## Steps, with expected output
+## Before you start (once)
+
+1. Install **R** (version 4.5 or later) and, in R, run `install.packages("jsonlite")`.
+2. Install **Python 3**, then in a terminal in this folder run:
+   `python -m pip install -r requirements.txt`
+3. Download this repository (green **Code** button, then **Download ZIP**, or clone it) and unzip it.
+
+## Run it
+
+**1. The analysis, in R.** Open RStudio, choose *File → New Project → Existing Directory*, and pick
+this folder. Then in the console:
+
+```r
+source("run_all.R")
+```
+
+This takes a few minutes. It runs every analysis script in order and ends with a table of nine
+headline numbers. You should see **"All 9 checks passed."**
+
+**2. The charts and the page, in a terminal in this folder:**
+
+```
+python make_page.py
+```
+
+This redraws the four charts and rebuilds `docs/index.html`. Open that file in a browser to see the story.
+
+**3. Optional: check every number without R.**
+
+```
+python scripts/checks/run_all_checks.py
+```
+
+This is an independent Python version of the whole analysis, so it takes about a minute. You
+should see **"All 6 Python checks passed."**
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `cannot open file 'scripts/...': No such file or directory` | R is not in this folder. Open the folder as an RStudio project, or run `setwd()` with the folder's path. |
+| `No module named pandas` (or `scipy`, `matplotlib`, `markdown`) | Run `python -m pip install -r requirements.txt`. |
+| `Missing R output` from `make_page.py` | Run `source("run_all.R")` in R first. |
+| A **FAIL** row | Check that the files in `data/` and `pipeline/output/` are complete (`stage2_sld_clean.rds` is about 100 MB). The detail below lists what each step should print. |
+| The live page shows an old version | Run `python make_page.py`, then commit and push `docs/`. |
+
+Re-downloading the census file is optional and needs a free Census API key; see
+`scripts/01_get_acs.R`. The prepared walkability and CDC files in `pipeline/output/` come from my
+A3 pipeline and are included, because the raw downloads are about 1.5 GB.
+
+## Reference
+
+Click a section to open it.
+
+<details>
+<summary><strong>Steps, with expected output</strong></summary>
 
 1. **Software.** R (tested on 4.5) with the `jsonlite` package; `data.table` is optional and
    only speeds up reading. Python 3 with `pandas`, `numpy`, `scipy` and `matplotlib`:
@@ -52,7 +107,10 @@ Every step in "How to reproduce" except the optional ACS re-pull has now run fro
 byte-identical results. They are included rather than rebuilt here, because the raw inputs
 are about 1.5 GB.
 
-## Python route (no R needed)
+</details>
+
+<details>
+<summary><strong>Python route (no R needed)</strong></summary>
 
 Every number in the essay can be reproduced without R. R is the official run (steps 4-5c above);
 these Python scripts are an independent second implementation, and they agree with it: same
@@ -84,7 +142,10 @@ What the Python route does not cover:
   pipeline (see "Where each file came from"); neither route rebuilds them from the raw EPA and CDC files.
 - **The charts** read the R outputs committed in `output/`, not the Python scratch files.
 
-## Where each file came from
+</details>
+
+<details>
+<summary><strong>Where each file came from</strong></summary>
 
 | File | Copied from | Why |
 |---|---|---|
@@ -103,7 +164,10 @@ within-cell slope -0.008. Copied from `a3`, not `a3_rerun_fixed` (A4 Finding 0: 
 | `data/acs2024_b08301_zcta.csv` | `Documents/` (top level) | ACS 2020-2024 B08301, 33,772 ZCTAs, all 21 lines with MOEs |
 | `scripts/checks/verify_stage5.py`, `verify_acs.py` | new | check the copied data (Python; uses `chart_code/read_rds.py`) |
 
-## ACS join check (1 Dec, `scripts/checks/verify_acs.py`)
+</details>
+
+<details>
+<summary><strong>ACS join check (1 Dec, `scripts/checks/verify_acs.py`)</strong></summary>
 
 Walk share = `_019E / (_001E - _021E)`; walk-count CV = `(_019M / 1.645) / _019E`.
 Every join figure in the proposal reproduces:
@@ -121,7 +185,10 @@ Every join figure in the proposal reproduces:
 
 The +0.29 uses the full NATWALKIND, not the transit-free index the proposal says it uses.
 
-## Falsification test (`scripts/02_falsification_test.R`, run in R 1 Dec, 21:26)
+</details>
+
+<details>
+<summary><strong>Falsification test (`scripts/02_falsification_test.R`, run in R 1 Dec, 21:26)</strong></summary>
 
 Official result is the R run below. An independent Python run (`scripts/checks/walk_notr.py` +
 `ftest.py`) gives identical counts and point estimates; intervals differ only through the random
@@ -145,10 +212,15 @@ northern NJ, 309 ZCTAs), walk-share r -0.37; `05_new_york.R` tests and rules out
 
 Check-in: `checkin/shaoeaton_checkin.md`.
 
-## The lost download script
+</details>
+
+<details>
+<summary><strong>The lost download script</strong></summary>
 
 `count_b08301.R`, the script that first pulled the ACS file (run from `a3_rerun_fixed` per its
 `.Rhistory`), was not saved. It was replaced by `scripts/01_get_acs.R`. Run 1 Dec, 21:19: "Pulled
 33772 ZCTAs x 42 variables (ACS 2020-2024 5-year, B08301) / Matches the existing
 data/acs2024_b08301_zcta.csv in every cell." The download step reproduces; 3,128 reliable ZCTAs
 were also confirmed in R the same evening.
+
+</details>

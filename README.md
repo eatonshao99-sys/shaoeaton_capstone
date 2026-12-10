@@ -66,19 +66,17 @@ fails if the interval includes zero or fewer than 30 of the 40 largest regions a
 ## Reproduce it
 
 You need R (4.5; package `jsonlite`) and Python 3 (`python -m pip install -r requirements.txt`).
-Start R in this folder (in RStudio, open it as a project), then:
+Open this folder in RStudio as a project, then:
 
 ```r
-source("scripts/02_falsification_test.R")   # main test
-source("scripts/03_robustness.R")           # per-region intervals, density check
-source("scripts/04_shifted_grid.R")         # boundaries moved half a degree
-source("scripts/05_new_york.R")             # New York checks, walk-plus-transit
-source("scripts/06_join.R")                 # data join figures
+source("run_all.R")        # in R: runs the analysis and checks nine headline numbers
+```
+```
+python make_page.py        # in a terminal: redraws the charts and rebuilds the page
 ```
 
-Then rebuild the page with `python story/build.py`. Each script's header lists the numbers it
-should print. Every number can also be reproduced without R. Expected outputs, chart commands,
-file origins and the clean-clone test are in **[REPRODUCE.md](REPRODUCE.md)**.
+Every number can also be checked without R: `python scripts/checks/run_all_checks.py`.
+Step-by-step help and troubleshooting are in **[REPRODUCE.md](REPRODUCE.md)**.
 
 ## What's in the repository
 
@@ -86,6 +84,7 @@ file origins and the clean-clone test are in **[REPRODUCE.md](REPRODUCE.md)**.
 |---|---|
 | `docs/` | The published page (served by GitHub Pages) |
 | `story/` | The essay source (`story.md`) and the page build |
+| `run_all.R`, `make_page.py` | One command each: run the analysis; rebuild the charts and page |
 | `scripts/` | The R analysis (01–06) and independent Python checks (`checks/`) |
 | `chart_code/`, `charts/` | Chart scripts and the charts they draw |
 | `output/` | Results written by the R scripts |
