@@ -1,6 +1,7 @@
 # 05_new_york.R -- the New York check in R (must-have from the check-in, 6 Dec).
 #
-# The cell covering New York City and northern New Jersey ("40 -74", 309 ZCTAs) is the one large
+# The cell covering New York City, Long Island and lower Westchester ("40 -74", 309 ZCTAs: NYC 164,
+# Long Island 105, Westchester 21, New Jersey 19) is the one large
 # region where walkability and walk share go the wrong way (-0.37). This ports the Python check
 # (scripts/checks/density_nyc.py) to R and adds a test of the check-in's explanation.
 #
@@ -19,9 +20,14 @@
 #    counted as transit. Combined within-region link between walkability and walk-plus-transit
 #    share, across all regions with 20+ ZCTAs (weighted by ZCTA count, 2,000 resamples of whole
 #    regions, seed 1), as in 03. Port of the walk+transit line of density_nyc.py.
+# 5. NEW, 10 Dec: the New York cell split into its parts by ZIP prefix: New York City (100-104,
+#    110-114, 116), Long Island (115, 117-119), lower Westchester (105-108) and New Jersey (07x-08x).
+#    Each part's link with a 95% interval (2,000 resamples of its ZCTAs, seed 1), its walkability-
+#    density link, and whether New York City and Long Island differ: the interval of the difference
+#    (resampling each part separately) excluding zero.
 #
 # Python reference. Parts 1-2 (density_nyc.py, clean clone, 6 Dec): walk share -0.367, transit
-# share -0.309, walk-plus-transit -0.350; spread 0.50 of national; 45% in the top band.
+# share -0.309, walk-plus-transit -0.350; nationally, walkability ~ density +0.783 (27,712 ZCTAs); spread 0.50 of national; 45% in the top band.
 # Part 3 (scripts/checks/new_york_ceiling.py, 7 Dec): top band = WALK_NOTR >= 12.43;
 # (a) below the band -0.293 (170 ZCTAs), in the band -0.155 (139); (b) 20 other large regions
 # with 20+ top-band ZCTAs, link in the band positive in 19, median +0.353 (below the band +0.283).
@@ -31,9 +37,14 @@
 # Part 4 (density_nyc.py, 9 Dec): 437 regions, 23,912 ZCTAs; walkability ~ walk-plus-transit share
 # +0.328 (95% +0.300 to +0.353), positive in 39 of 40 large regions. The point estimate and counts
 # should match exactly; the interval can differ in the third decimal (different random resamples).
+# Part 5 (Python reference, 10 Dec): New York City 164 ZCTAs -0.363 (95% -0.499 to -0.215); Long
+# Island 105, +0.215 (-0.009 to +0.426); lower Westchester 21, -0.361; New Jersey 19, -0.097;
+# difference New York City - Long Island -0.578 (95% -0.818 to -0.315). Walkability vs density:
+# New York City -0.471, Long Island +0.653. Counts and point estimates should match exactly; the
+# intervals can differ in the second or third decimal (different random resamples).
 #
-# Writes output/new_york.csv (the part 1 links), output/top_band_regions.csv (part 3b) and
-# output/walk_transit_national.csv (part 4).
+# Writes output/new_york.csv (the part 1 links), output/top_band_regions.csv (part 3b),
+# output/walk_transit_national.csv (part 4) and output/new_york_parts.csv (part 5).
 
 u   <- read.csv("output/walkshare_zcta.csv", colClasses = c(ZCTA = "character"))
 u   <- u[!is.na(u$WALK_NOTR) & !is.na(u$WS), ]
@@ -53,6 +64,8 @@ N <- data.frame(outcome = c("walk share", "transit share", "walk-plus-transit sh
 write.csv(N, "output/new_york.csv", row.names = FALSE)
 cat(sprintf("New York cell 40 -74: %d ZCTAs\n", nrow(ny)))
 for (i in seq_len(nrow(N))) cat(sprintf("  walkability ~ %-25s %+.3f\n", N$outcome[i], N$r[i]))
+cat(sprintf("  for comparison, all %d usable ZCTAs nationally: walkability ~ density %+.3f\n",
+            nrow(u), sp(u$WALK_NOTR, u$D1B)))
 cat(sprintf("  median transit share: New York %.1f%%, all usable ZCTAs %.1f%%\n",
             100 * median(ny$TS, na.rm = TRUE), 100 * median(u$TS, na.rm = TRUE)))
 
@@ -98,3 +111,33 @@ write.csv(T4, "output/walk_transit_national.csv", row.names = FALSE)
 cat(sprintf("\n4. Nationally, %d regions, %d ZCTAs: walkability ~ walk-plus-transit share %+.3f (95%% %+.3f to %+.3f) | positive in %d of %d large\n",
             T4$regions, T4$zctas, T4$r, T4$lo, T4$hi, T4$positive_large, T4$large))
 cat(sprintf("   (walk share alone on the same regions: %+.3f)\n", comb(W$r_ws, W$n)))
+
+# ---- 5. The New York cell, split into its parts ----
+z  <- u[u$CELL == "40 -74", ]
+p3 <- as.integer(substr(z$ZCTA, 1, 3))
+z$PART <- ifelse((p3 >= 100 & p3 <= 104) | (p3 >= 110 & p3 <= 114) | p3 == 116, "New York City",
+          ifelse(p3 %in% c(115, 117, 118, 119), "Long Island",
+          ifelse(p3 >= 105 & p3 <= 108, "Lower Westchester",
+          ifelse(p3 < 100, "New Jersey", "other"))))
+boot_r <- function(d, B = 2000) replicate(B, { k <- d[sample(nrow(d), replace = TRUE), ]; sp(k$WALK_NOTR, k$WS) })
+set.seed(1)
+P <- do.call(rbind, lapply(c("New York City", "Long Island", "Lower Westchester", "New Jersey"), function(g) {
+  d <- z[z$PART == g, ]; b <- boot_r(d)
+  data.frame(part = g, zctas = nrow(d), r = sp(d$WALK_NOTR, d$WS),
+             lo = quantile(b, .025, na.rm = TRUE), hi = quantile(b, .975, na.rm = TRUE),
+             r_density = sp(d$WALK_NOTR, d$D1B), row.names = NULL)
+}))
+nyc <- z[z$PART == "New York City", ]; li <- z[z$PART == "Long Island", ]
+dif <- replicate(2000, {                    # resample whole ZCTAs, each part on its own
+  a <- nyc[sample(nrow(nyc), replace = TRUE), ]; b <- li[sample(nrow(li), replace = TRUE), ]
+  sp(a$WALK_NOTR, a$WS) - sp(b$WALK_NOTR, b$WS) })
+d_r <- sp(nyc$WALK_NOTR, nyc$WS) - sp(li$WALK_NOTR, li$WS)
+d_lo <- quantile(dif, .025, na.rm = TRUE); d_hi <- quantile(dif, .975, na.rm = TRUE)
+write.csv(P, "output/new_york_parts.csv", row.names = FALSE)
+
+cat("\n5. The New York cell, split by ZIP prefix:\n")
+for (i in seq_len(nrow(P)))
+  cat(sprintf("   %-18s %3d ZCTAs  walk share %+.3f (95%% %+.3f to %+.3f)  | walkability ~ density %+.3f\n",
+              P$part[i], P$zctas[i], P$r[i], P$lo[i], P$hi[i], P$r_density[i]))
+cat(sprintf("   Difference, New York City - Long Island: %+.3f (95%% %+.3f to %+.3f)\n", d_r, d_lo, d_hi))
+cat(sprintf("   New York City and Long Island differ: %s\n", d_hi < 0 || d_lo > 0))

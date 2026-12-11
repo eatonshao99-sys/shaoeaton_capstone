@@ -2,7 +2,7 @@
 #   1. Density: the within-region link between walkability (no transit) and walk share, with
 #      residential density (D1B) held constant inside each region (rank-based partial correlation).
 #      The check-in's line: the claim fails if this falls below +0.10.
-#   2. New York: inside cell "40 -74" (New York City / northern NJ), walkability against walk,
+#   2. New York: inside cell "40 -74" (New York City & Long Island; 19 of its 309 ZCTAs are in NJ), walkability against walk,
 #      transit and walk-plus-transit shares, and how bunched the index is there.
 # Run walk_notr.py first (it writes walk_notr_py.csv), then from the capstone folder:
 #   python scripts/checks/density_nyc.py chart_code pipeline/output/stage5_final.rds data/acs2024_b08301_zcta.csv walk_notr_py.csv

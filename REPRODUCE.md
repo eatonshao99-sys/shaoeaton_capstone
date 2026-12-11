@@ -82,7 +82,7 @@ Click a section to open it.
    +0.141) and `source("scripts/05_new_york.R")` (New York cell links, a test of the "index runs out
    of range" reading, and walk-plus-transit nationally: +0.328, 39 of 40). `source("scripts/06_join.R")` reproduces the ACS join figures below in R. Each
    script's header lists the figures it should print. Writes `output/shifted_grid.csv`,
-   `regions_shifted.csv`, `new_york.csv`, `top_band_regions.csv` and `walk_transit_national.csv`. Then:
+   `regions_shifted.csv`, `new_york.csv`, `top_band_regions.csv`, `walk_transit_national.csv` and `new_york_parts.csv`. Then:
    `python chart_code/chart_limits.py output charts/chart_limits.png`
 5d. **The page.** `python story/build.py` turns `story/story.md` and the charts into `docs/index.html`,
    which GitHub Pages serves (Settings -> Pages -> main, /docs). Rebuild and commit after every edit.
@@ -208,7 +208,7 @@ regions are positive (threshold 30).
 
 Chart 2 (`chart_code/chart2_headline.py` -> `charts/chart2_headline.png`) is drawn from the R
 run's `output/regions_walkshare.csv`. The largest negative region is cell 40 -74 (New York City /
-northern NJ, 309 ZCTAs), walk-share r -0.37; `05_new_york.R` tests and rules out two explanations.
+Long Island and lower Westchester, 309 ZCTAs), walk-share r -0.37; `05_new_york.R` tests and rules out two explanations.
 
 Check-in: `checkin/shaoeaton_checkin.md`.
 

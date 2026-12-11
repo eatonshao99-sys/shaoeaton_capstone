@@ -36,7 +36,7 @@ The pipeline begins by joining the walkability, commuting, and PLACES data at th
 2. `02_falsification_test.R`: rebuilds WALK_NOTR, computes walk share, and takes the Spearman correlation inside each region of 20+ ZCTAs, combined by ZCTA count, with intervals from 2,000 resamples of whole regions; reruns on reliable ZCTAs only.
 3. `03_robustness.R`: each large region's own interval, and density held constant as a rank partial correlation (walkability and walk share each regressed on density's rank within the region; residuals correlated).
 4. `04_shifted_grid.R`: every boundary moved half a degree.
-5. `05_new_york.R`: the New York checks and walk-plus-transit nationally.
+5. `05_new_york.R`: the New York checks, walk-plus-transit nationally, and the New York region split by ZIP prefix (New York City, Long Island, lower Westchester, New Jersey).
 6. `06_join.R`: reproduces the join figures.
 
 The outputs are written to `output/` and read directly by the charts and the page build. Python independently recomputes every number (README, "Python route").
@@ -69,7 +69,7 @@ can be compared directly. The commuter-weighted row appears on the limits chart.
 2. Part of that relationship is density, but not all of it. Holding density constant reduces the estimate to +0.142 (95% +0.124 to +0.159), and 37 of 40 large regions remain positive. Walkability retains about 50% of its original relationship when density is held constant, while density retains about 33% when walkability is held constant.
 3. The result is not sensitive to the grid boundaries. Shifting every boundary half a degree gives +0.279, with 36 of 37 large regions positive and +0.141 after holding density constant.
 4. The inactivity estimate does not answer the original question. Its relationship with walkability is near zero (−0.086), but the measure is modelled from demographics and counts only leisure-time activity.
-5. New York is the main exception, and it remains unexplained. The estimate is −0.367 across 309 ZCTAs. Tests based on transit commuting and score ceilings do not explain the result.
+5. The one exception is New York City itself, and it remains unexplained. The region holding it is −0.367 across 309 ZCTAs. Split by ZIP prefix, New York City is −0.363 (95% −0.498 to −0.225; 164 ZCTAs), while Long Island, in the same region, is +0.215 (95% −0.010 to +0.422; 105 ZCTAs); the difference, −0.578 (95% −0.811 to −0.325), excludes zero. Walkability runs against density in New York City (−0.471) but with it on Long Island (+0.653). Tests based on transit commuting and score ceilings, run on the whole region, do not explain the result.
 
 ## 6. Limitations
 

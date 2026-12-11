@@ -3,7 +3,8 @@
 Same encoding as chart_code/chart2_headline.py (one dot per region; x = within-region link with
 inactivity, y = with walk share; dot area = ZCTA count; grey = 20-99 ZCTAs, blue = 100+), plus:
   - hover or tap a dot for its region, ZCTA count and both links;
-  - the New York City / northern NJ region in orange, as in chart 3;
+  - the New York City & Long Island region in orange, as in chart 3, and the 40 large regions named
+    (chart_code/region_names.py) in the hover box and the table;
   - a table of the 40 large regions under the chart, for readers who cannot use the hover.
 No outside library: the dots are plain SVG written here from the R output, so the chart shows
 even with JavaScript off; the script only adds the hover box.
@@ -14,13 +15,21 @@ Reads output/regions_walkshare.csv from 02_falsification_test.R.
 import html
 import json
 import math
+import pathlib
+import sys
 
 import pandas as pd
 
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e6e6e6", "#8c8c8c"
+NYC = "40 -74"
 BLUE, GRAY, ORANGE = "#257de0", "#b3b3b3", "#d9762b"
-NAMES = {"40 -74": "New York City / northern New Jersey"}
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "chart_code"))
+from region_names import NAMES  # noqa: E402
 W, H, L, R_, T, B = 680, 590, 64, 16, 18, 92        # size and margins of the plot, in SVG units
+
+
+def fmt(v):
+    return f"{round(v, 2) + 0.0:+.2f}"   # no '-0.00'
 
 
 def cell_label(cell):
@@ -58,18 +67,18 @@ def chart2(csv_path):
 
     pts = []
     for i, r in enumerate(R.itertuples()):
-        big, ny = r.n >= 100, r.CELL in NAMES
+        big, ny = r.n >= 100, r.CELL == NYC
         fill = ORANGE if ny else BLUE if big else GRAY
         op = 0.95 if (big or ny) else 0.65
         name = NAMES.get(r.CELL, "")
-        tip = f"{cell_label(r.CELL)}{' · ' + name if name else ''} · {r.n} ZCTAs · walk share {r.r_ws:+.2f} · inactivity {r.r_lpa:+.2f}"
+        tip = f"{cell_label(r.CELL)}{' · ' + name if name else ''} · {r.n} ZCTAs · walk share {fmt(r.r_ws)} · inactivity {fmt(r.r_lpa)}"
         s.append(f'<circle data-i="{i}" cx="{px(r.r_lpa):.1f}" cy="{py(r.r_ws):.1f}" r="{rad(r.n):.1f}" fill="{fill}" '
                  f'fill-opacity="{op}" stroke="#fff" stroke-width="1"><title>{html.escape(tip)}</title></circle>')
         pts.append([round(px(r.r_lpa), 1), round(py(r.r_ws), 1), cell_label(r.CELL), name, int(r.n),
                     round(r.r_ws, 3), round(r.r_lpa, 3)])
 
     ny = R.set_index("CELL").loc["40 -74"]           # direct label for New York
-    s.append(f'<text x="{px(ny.r_lpa) + rad(ny.n) + 6:.1f}" y="{py(ny.r_ws) + 4:.1f}" class="lb">New York City</text>')
+    s.append(f'<text x="{px(ny.r_lpa) + rad(ny.n) + 6:.1f}" y="{py(ny.r_ws) + 4:.1f}" class="lb">New York City & Long Island</text>')
     X, Y = px(cx), py(cy)                            # the combined point, as an X
     s.append(f'<path d="M{X - 7} {Y - 7} L{X + 7} {Y + 7} M{X - 7} {Y + 7} L{X + 7} {Y - 7}" stroke="#fff" stroke-width="6"/>'
              f'<path d="M{X - 7} {Y - 7} L{X + 7} {Y + 7} M{X - 7} {Y + 7} L{X + 7} {Y - 7}" stroke="{INK}" stroke-width="3"/>')
@@ -79,14 +88,14 @@ def chart2(csv_path):
     ly = H - 30                                       # legend, one row under the axis title
     for j, (col, txt) in enumerate([(GRAY, f"20–99 ZCTAs ({int((R.n < 100).sum())})"),
                                     (BLUE, f"100+ ZCTAs ({int((R.n >= 100).sum()) - 1})"),
-                                    (ORANGE, "New York City")]):
+                                    (ORANGE, "New York City & Long Island")]):
         x0 = L + j * 190
         s.append(f'<circle cx="{x0 + 6}" cy="{ly}" r="5" fill="{col}"/><text x="{x0 + 16}" y="{ly + 4}" class="tk">{txt}</text>')
     s.append("</svg>")
 
     big = R[R.n >= 100].sort_values("r_ws")
-    rows = "".join(f"<tr><td>{cell_label(c)}{' · ' + NAMES[c] if c in NAMES else ''}</td><td>{n}</td>"
-                   f"<td>{ws:+.2f}</td><td>{lpa:+.2f}</td></tr>"
+    rows = "".join(f"<tr><td>{NAMES.get(c, cell_label(c))} <span class=\"cc\">{cell_label(c)}</span></td><td>{n}</td>"
+                   f"<td>{round(ws, 2) + 0.0:+.2f}</td><td>{round(lpa, 2) + 0.0:+.2f}</td></tr>"
                    for c, n, ws, lpa in zip(big.CELL, big.n, big.r_ws, big.r_lpa))
 
     return f"""<figure class="c2">
@@ -96,7 +105,7 @@ def chart2(csv_path):
 <figcaption>Sources: EPA Smart Location Database v3 (walkability without transit), CDC PLACES 2025 (inactivity),
 ACS 2020–2024 B08301 (walk to work). Data: <a href="https://github.com/eatonshao99-sys/shaoeaton_capstone/blob/main/output/regions_walkshare.csv">output/regions_walkshare.csv</a>.</figcaption>
 <details><summary>The 40 large regions as a table</summary>
-<table><thead><tr><th>Region (cell)</th><th>ZCTAs</th><th>Walk share link</th><th>Inactivity link</th></tr></thead>
+<table><thead><tr><th>Region</th><th>ZCTAs</th><th>Walk share link</th><th>Inactivity link</th></tr></thead>
 <tbody>{rows}</tbody></table></details>
 </figure>
 <script>
@@ -106,7 +115,7 @@ ACS 2020–2024 B08301 (walk to work). Data: <a href="https://github.com/eatonsh
   const svg = wrap.querySelector("svg"), tip = wrap.querySelector(".c2tip");
   const dots = svg.querySelectorAll("circle[data-i]");
   let on = -1;
-  const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+  const sgn = v => {{ const r = Math.round(v * 100) / 100; return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(2); }};
   function show(e) {{
     const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
     const p = pt.matrixTransform(svg.getScreenCTM().inverse());
@@ -150,5 +159,6 @@ CSS = """
   figure.c2 figcaption { font: .75rem/1.5 system-ui, sans-serif; color: #666; margin: .5em 0 0 64px; }
   figure.c2 details { font: .85rem/1.5 system-ui, sans-serif; margin: .8em 0 0 64px; }
   figure.c2 summary { cursor: pointer; color: #257de0; }
+  figure.c2 td .cc { color: #999; font-size: .75rem; }
   @media (max-width: 800px) { figure.c2 { margin: 2em 0; } .c2head, figure.c2 figcaption, figure.c2 details { margin-left: 0; } }
 """

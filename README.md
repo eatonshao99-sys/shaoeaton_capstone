@@ -23,7 +23,8 @@ Yes, at about half strength once density is accounted for.
 - The result barely changes when the region boundaries are moved (+0.28).
 - The CDC's inactivity estimate barely moves with walkability (−0.09), but it cannot test the idea:
   it is modelled from who lives in a place and counts only leisure-time activity.
-- **New York** is the one large exception (−0.37). Two explanations were tested and both failed;
+- **New York City** is the one large exception: −0.36 inside the city, while Long Island, in the same
+  region, goes the expected way (+0.22). Two explanations were tested and both failed;
   it remains unexplained.
 
 ## The data

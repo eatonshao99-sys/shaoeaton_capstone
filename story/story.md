@@ -32,7 +32,7 @@ The chart below shows every region. Each dot is one region, sized by how many ne
 
 A national average can hide regional differences, so the next chart examines the 40 largest regions separately, with a 95% interval for each. These intervals come from resampling neighborhoods (ZCTAs) within each region. Thirty-nine of the 40 regions have positive estimates. In 35, the entire interval lies above zero; in four more, the estimate is positive but the interval still includes zero. The median estimate is +0.33, and the strongest exceed +0.6.
 
-Only one region shows a clear negative relationship: −0.37 (95% interval −0.47 to −0.26). This is not a small or noisy case. The region contains New York City and northern New Jersey, includes 309 neighborhoods, and has a relatively narrow interval. Because the estimate is both large and precise, it deserves closer examination in a later section.
+Only one region shows a clear negative relationship: −0.37 (95% interval −0.47 to −0.26). This is not a small or noisy case. The region contains New York City, Long Island and lower Westchester, includes 309 neighborhoods, and has a relatively narrow interval. Because the estimate is both large and precise, it deserves closer examination in a later section.
 
 ![In 39 of 40 large regions, walking to work rises with walkability](charts/chart3_large_regions.png)
 
@@ -58,13 +58,15 @@ The chart below summarizes every national robustness test. All of them remain ab
 
 ## New York
 
-One large region stands out from the rest. In the area containing New York City and northern New Jersey, the relationship is negative rather than positive: −0.37 across 309 neighborhoods. I tested two possible explanations, and neither fit the data.
+One large region stands out from the rest. In the region containing New York City, Long Island and lower Westchester, the relationship is negative rather than positive: −0.37 across 309 neighborhoods. I tested two possible explanations, and neither fit the data.
+
+Splitting the region by ZIP code shows where the exception lives. In New York City itself (164 neighborhoods), the relationship is −0.36 (95% interval −0.50 to −0.23). On Long Island (105 neighborhoods), in the same region, it is +0.22 (−0.01 to +0.42): the same direction as the rest of the country. The gap between the two, −0.58 (95% interval −0.81 to −0.33), excludes zero, so they genuinely differ. Lower Westchester and the sliver of New Jersey in the region are too small to read on their own. The two explanations below were tested on the whole region.
 
 One possibility is that residents who walk to train stations are counted as transit commuters rather than walkers. If so, walkability should be positively related to transit use instead. It is not. The relationship is negative for transit commuting alone (−0.31) and for walking and transit combined (−0.35).
 
 A second possibility is that the index reaches a ceiling in New York, where nearly half of neighborhoods score near the national maximum. If that were the explanation, the relationship should become positive once the highest-scoring neighborhoods are removed. It does not: the estimate remains negative (−0.29), and 19 of the 20 other large regions with enough top-scoring neighborhoods to test stay positive even at the top of the scale.
 
-I do not know why New York differs from the national pattern. One clue is that, within this region, walkability and density move in opposite directions (−0.30), whereas nationally they rise together (+0.78). The next step would be to examine which components of the walkability index drive that difference.
+I do not know why New York City differs from the national pattern. One clue is that within New York City, walkability and density move in opposite directions (−0.47), while on Long Island they rise together (+0.65), as they do nationally (+0.78). The next step would be to examine which components of the walkability index drive that difference.
 
 ## What the score is good for
 
