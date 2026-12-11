@@ -5,6 +5,14 @@ Eaton Shao · FA550 Capstone · Data Story track
 **Read the story:** https://eatonshao99-sys.github.io/shaoeaton_capstone/
 (a single scrolling page; no account needed)
 
+On the page you can:
+- **step through how the CDC's inactivity number is made**, one input at a time, and see what is
+  left out (hover or tap a box for its source);
+- **hover over any region** in the headline chart to see its name, size and both links, or open the
+  table of the 40 largest regions;
+- read every chart without a legend: regions are named (Boston & Worcester, Chicago, …), and the one
+  exception, New York City & Long Island, is orange throughout.
+
 ## The idea
 
 Walkability scores are often used as a stand-in for how active people are. This project asks
@@ -23,8 +31,10 @@ Yes, at about half strength once density is accounted for.
 - The result barely changes when the region boundaries are moved (+0.28).
 - The CDC's inactivity estimate barely moves with walkability (−0.09), but it cannot test the idea:
   it is modelled from who lives in a place and counts only leisure-time activity.
-- **New York City** is the one large exception: −0.36 inside the city, while Long Island, in the same
-  region, goes the expected way (+0.22). Two explanations were tested and both failed;
+- **New York City** is the one large exception. Its region is −0.37, but splitting it by ZIP code
+  shows the negative link is in the city itself (−0.36, 164 neighborhoods), while Long Island, in the
+  same region, goes the expected way (+0.22, 105 neighborhoods); the two clearly differ. Two
+  explanations (walkers counted as transit; the index topping out) were tested and both failed, so
   it remains unexplained.
 
 ## The data
@@ -46,7 +56,10 @@ Joined on ZCTA: 27,712 neighborhoods with usable data, grouped into 437 regions.
 3. Regions are combined into one national figure, weighted by number of neighborhoods, with
    intervals from 2,000 resamples of whole regions.
 4. Robustness checks: density held constant (rank partial correlation), grid shifted half a degree,
-   precise neighborhoods only, commuter weighting, walk-plus-transit share, and New York tested on its own.
+   precise neighborhoods only, commuter weighting, walk-plus-transit share, and the New York region
+   split by ZIP code into New York City, Long Island, lower Westchester and New Jersey.
+5. Each of the 40 largest regions is named for the main place in it, checked against the cell's
+   coordinates and the states and ZIP codes of its neighborhoods (`chart_code/region_names.py`).
 
 The pass/fail test was set in the proposal before the within-region analysis was run: the claim
 fails if the interval includes zero or fewer than 30 of the 40 largest regions are positive.
@@ -61,7 +74,8 @@ fails if the interval includes zero or fewer than 30 of the 40 largest regions a
   drop out of every test.
 - **Grid squares, not metro areas.** Moving the boundaries barely changes the result, but the
   regions are not real metropolitan areas.
-- **New York is unexplained.**
+- **New York City is unexplained.** Two explanations were ruled out; the next test would be which
+  parts of the walkability index run against density there.
 - **Walkers to transit count as transit** in the census data (one mode per worker).
 
 ## Reproduce it
@@ -76,7 +90,8 @@ source("run_all.R")        # in R: runs the analysis and checks nine headline nu
 python make_page.py        # in a terminal: redraws the charts and rebuilds the page
 ```
 
-Every number can also be checked without R: `python scripts/checks/run_all_checks.py`.
+`run_all.R` ends with **"All 9 checks passed"** when everything reproduces (last confirmed
+10 December 2026). Every number can also be checked without R: `python scripts/checks/run_all_checks.py`.
 Step-by-step help and troubleshooting are in **[REPRODUCE.md](REPRODUCE.md)**.
 
 ## What's in the repository
@@ -84,7 +99,7 @@ Step-by-step help and troubleshooting are in **[REPRODUCE.md](REPRODUCE.md)**.
 | Folder | Contents |
 |---|---|
 | `docs/` | The published page (served by GitHub Pages) |
-| `story/` | The essay source (`story.md`) and the page build |
+| `story/` | The essay source (`story.md`), the page build, and the two interactive pieces (`interactive.py`, `diagram.py`) |
 | `run_all.R`, `make_page.py` | One command each: run the analysis; rebuild the charts and page |
 | `scripts/` | The R analysis (01–06) and independent Python checks (`checks/`) |
 | `chart_code/`, `charts/` | Chart scripts and the charts they draw |
