@@ -44,6 +44,28 @@
   figure.c2 summary { cursor: pointer; color: #257de0; }
   @media (max-width: 800px) { figure.c2 { margin: 2em 0; } .c2head, figure.c2 figcaption, figure.c2 details { margin-left: 0; } }
 
+
+  figure.pd { margin: 2em -60px; text-align: left; }
+  .pdhead { font: .95rem/1.4 system-ui, sans-serif; margin: 0 0 .5em 18px; }
+  .pdhead span { color: #666; font-size: .8rem; }
+  .pdwrap { position: relative; }
+  .pdsvg { width: 100%; height: auto; display: block; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .pdsvg .pdh { font-size: 14px; font-weight: 700; } .pdsvg .pdb { font-size: 12px; fill: #555; }
+  .pdst { transition: opacity .35s ease; } .pdst.pdoff { opacity: 0; pointer-events: none; }
+  .pdbox { cursor: help; outline: none; } .pdbox:focus rect { stroke-width: 3; }
+  .pdtip { position: absolute; max-width: 280px; pointer-events: none; background: #fff; border: 1px solid #ccc;
+           border-radius: 6px; padding: .45em .65em; font: .78rem/1.45 system-ui, sans-serif; color: #191919;
+           box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .pdnar { font: .95rem/1.5 system-ui, sans-serif; color: #191919; min-height: 3em; margin: .6em 18px .4em; }
+  .pdctl[hidden] { display: none; }
+  .pdctl { margin: 0 18px; font: .85rem system-ui, sans-serif; display: flex; gap: .5em; align-items: center; }
+  .pdctl button { font: inherit; padding: .35em .9em; border: 1px solid #ccc; border-radius: 6px; background: #fff;
+                  cursor: pointer; } .pdctl button:disabled { opacity: .4; cursor: default; }
+  .pdctl .pdnext { background: #257de0; border-color: #257de0; color: #fff; }
+  .pdcount { color: #666; margin-left: .4em; }
+  figure.pd figcaption { font: .75rem/1.5 system-ui, sans-serif; color: #666; margin: .7em 18px 0; }
+  @media (max-width: 800px) { figure.pd { margin: 2em 0; } }
+
 </style>
 </head>
 <body>
@@ -51,6 +73,59 @@
 <h1>What a walkability score can and can't see</h1>
 <p><em>Neighborhoods with higher walkability scores send more people to work on foot. Federal inactivity estimates were not designed to answer whether those neighborhoods are more physically active overall.</em></p>
 <p>The original question behind this project was whether more walkable neighborhoods have more physically active residents. The most obvious measure available was the CDC's estimate of physical inactivity, but that measure counts only leisure-time activity, so a walk to work does not count, and it is modelled from who lives in a place rather than how the place is built. This project asks a more direct question: within the same region, do neighborhoods with higher walkability scores have more people walking to work? The answer is yes. Combined across all regions, the relationship is +0.28, and it is positive in 39 of the 40 largest regions. By contrast, the inactivity estimate changes little with walkability (−0.09), which is what would be expected from a measure that does not describe the built environment.</p>
+<figure class="pd">
+<div class="pdhead"><strong>Where a ZIP code's inactivity number comes from</strong><br>
+<span>The CDC's method for the inactivity estimates used here. Step through it, and hover or tap a box for its source.</span></div>
+<div class="pdwrap"><svg viewBox="0 0 708 432" role="img" aria-labelledby="pdT pdD" class="pdsvg"><title id="pdT">Where a ZIP code's inactivity number comes from</title><desc id="pdD">The CDC estimate for each ZIP code comes from one national model using residents' age, sex, race/ethnicity and education, county poverty, and county and state effects. Streets, density and walkability are not inputs.</desc><defs><marker id="pdA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666666"/></marker></defs><g class="pdst" data-step="1"><line x1="268" y1="75" x2="297" y2="172" stroke="#666666" stroke-width="1.6" marker-end="url(#pdA)"/></g><g class="pdst" data-step="2"><line x1="268" y1="171" x2="297" y2="194" stroke="#666666" stroke-width="1.6" marker-end="url(#pdA)"/></g><g class="pdst" data-step="3"><line x1="268" y1="267" x2="297" y2="216" stroke="#666666" stroke-width="1.6" marker-end="url(#pdA)"/></g><g class="pdst" data-step="1"><line x1="464" y1="194" x2="491" y2="194" stroke="#666666" stroke-width="1.6" marker-end="url(#pdA)"/></g><g class="pdst" data-step="4"><line x1="268" y1="371" x2="297" y2="234" stroke="#8c8c8c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#pdA)"/><path d="M277.0 295.5L291.0 309.5M277.0 309.5L291.0 295.5" stroke="#191919" stroke-width="2.6"/></g><g class="pdst pdbox" data-step="0" data-tip="CDC PLACES 2025, &#x27;no leisure-time physical activity&#x27;: adults who report no physical activity outside their regular job in the past month (BRFSS 2023)." tabindex="0"><rect x="494" y="138" width="200" height="112" rx="9" fill="#fff" stroke="#191919" stroke-width="2.2"/><text x="506" y="162" class="pdh" fill="#191919">This ZIP code&#x27;s estimate</text><text x="506" y="184" class="pdb">Median ZIP code: 26.4% of</text><text x="506" y="201" class="pdb">adults report no leisure-time</text><text x="506" y="218" class="pdb">physical activity</text></g><g class="pdst pdbox" data-step="1" data-tip="Multilevel regression and poststratification: one multilevel logistic regression fitted on BRFSS answers, then applied to each ZIP code&#x27;s census population." tabindex="0"><rect x="300" y="148" width="164" height="92" rx="9" fill="#f5f5f5" stroke="#8c8c8c" stroke-width="1.6"/><text x="312" y="172" class="pdh" fill="#191919">PLACES model</text><text x="312" y="194" class="pdb">One model, fitted on</text><text x="312" y="211" class="pdb">national survey answers</text></g><g class="pdst pdbox" data-step="1" data-tip="Individual age, sex, race/ethnicity and education from the BRFSS 2023 survey, applied to the ZIP code&#x27;s census population." tabindex="0"><rect x="18" y="34" width="250" height="82" rx="9" fill="#fff" stroke="#257de0" stroke-width="1.6"/><text x="30" y="58" class="pdh" fill="#191919">Who lives there</text><text x="30" y="80" class="pdb">Age, sex, race/ethnicity and</text><text x="30" y="97" class="pdb">education of its residents</text></g><g class="pdst pdbox" data-step="2" data-tip="County share of adults below 150% of the federal poverty level, from ACS five-year estimates. Every ZIP code in a county gets the same value." tabindex="0"><rect x="18" y="130" width="250" height="82" rx="9" fill="#fff" stroke="#257de0" stroke-width="1.6"/><text x="30" y="154" class="pdh" fill="#191919">County poverty</text><text x="30" y="176" class="pdb">Share of adults below 150% of the</text><text x="30" y="193" class="pdb">poverty line, one value per county</text></g><g class="pdst pdbox" data-step="3" data-tip="State- and county-level effects in the model: the only parts estimated from survey answers about each particular place." tabindex="0"><rect x="18" y="226" width="250" height="82" rx="9" fill="#fff" stroke="#257de0" stroke-width="1.6"/><text x="30" y="250" class="pdh" fill="#191919">County and state effects</text><text x="30" y="272" class="pdb">Adjustments estimated from</text><text x="30" y="289" class="pdb">survey answers in each place</text></g><g class="pdst pdbox" data-step="4" data-tip="None of these is in the PLACES model (cdc.gov/places/methodology, checked 9 Dec 2026). In this project, walkability comes only from the EPA index." tabindex="0"><rect x="18" y="330" width="250" height="82" rx="9" fill="#fafafa" stroke="#8c8c8c" stroke-width="1.6" stroke-dasharray="6 4"/><text x="30" y="354" class="pdh" fill="#666666">Streets, density, walkability</text><text x="30" y="376" class="pdb">Not an input to the model</text><line x1="30" y1="349" x2="233.0" y2="349" stroke="#666666" stroke-width="1.6"/></g></svg><div class="pdtip" hidden></div></div>
+<p class="pdnar" aria-live="polite">Nothing about the streets goes in. And the measure counts only leisure-time activity, so a walk to work does not count.</p>
+<div class="pdctl" hidden>
+<button type="button" data-go="-1">Back</button>
+<button type="button" data-go="1" class="pdnext">Next</button>
+<button type="button" data-go="all">Show all</button>
+<span class="pdcount"></span></div>
+<figcaption>Source: CDC PLACES <a href="https://www.cdc.gov/places/methodology">methodology</a> and
+<a href="https://www.cdc.gov/places/measure-definitions/">measure definitions</a>, checked 9 December 2026.
+Adapted from my A5 diagram.</figcaption>
+</figure>
+<script>
+(() => {
+  const fig = document.currentScript.previousElementSibling, N = ["Each ZIP code's inactivity figure is an estimate, not a count. Where does it come from?", "A national model, fitted on survey answers, predicts inactivity from who lives in a place: their age, sex, race/ethnicity and education.", "It adds one number per county: the share of adults below 150% of the poverty line.", "County and state adjustments are the only parts estimated from survey answers about each place.", "Nothing about the streets goes in. And the measure counts only leisure-time activity, so a walk to work does not count."];
+  const parts = fig.querySelectorAll(".pdst"), nar = fig.querySelector(".pdnar"),
+        ctl = fig.querySelector(".pdctl"), count = fig.querySelector(".pdcount"),
+        wrap = fig.querySelector(".pdwrap"), tip = fig.querySelector(".pdtip");
+  const last = N.length - 1; let step = 0;
+  function show(k) {
+    step = Math.max(0, Math.min(last, k));
+    parts.forEach(p => p.classList.toggle("pdoff", +p.dataset.step > step));
+    nar.textContent = N[step];
+    count.textContent = `Step ${step + 1} of ${N.length}`;
+    ctl.querySelector('[data-go="-1"]').disabled = step === 0;
+    ctl.querySelector(".pdnext").disabled = step === last;
+  }
+  ctl.hidden = false;
+  ctl.addEventListener("click", e => {
+    const g = e.target.dataset.go; if (!g) return;
+    show(g === "all" ? last : step + Number(g));
+  });
+  function tipOn(box, x, y) {
+    if (box.classList.contains("pdoff")) return tipOff();
+    tip.textContent = box.dataset.tip; tip.hidden = false;
+    const b = wrap.getBoundingClientRect();
+    tip.style.left = Math.max(4, Math.min(x - b.left + 12, b.width - tip.offsetWidth - 4)) + "px";
+    tip.style.top = Math.max(4, y - b.top - tip.offsetHeight - 10) + "px";
+  }
+  function tipOff() { tip.hidden = true; }
+  fig.querySelectorAll(".pdbox").forEach(box => {
+    box.addEventListener("pointerenter", e => tipOn(box, e.clientX, e.clientY));
+    box.addEventListener("pointermove", e => tipOn(box, e.clientX, e.clientY));
+    box.addEventListener("pointerleave", tipOff);
+    box.addEventListener("focus", () => { const r = box.getBoundingClientRect(); tipOn(box, r.left + 20, r.top); });
+    box.addEventListener("blur", tipOff);
+  });
+  show(0);
+})();
+</script>
+
 <h2>What this is not</h2>
 <p>Some conclusions are beyond what these data can support. The first is a causal one: that walkable neighborhoods cause people to walk to work. People who prefer walking may also be more likely to live in places where walking is easier, and this analysis cannot separate those effects.</p>
 <p>The second concerns timing. The walkability scores describe neighborhoods as they existed in 2019, while the commuting data come from 2020 to 2024, when the pandemic changed how many people travelled to work. In the typical neighborhood in this study, roughly one in ten workers worked from home. Because the walk-share measure only includes people who commuted, those workers are excluded from the calculation entirely.</p>

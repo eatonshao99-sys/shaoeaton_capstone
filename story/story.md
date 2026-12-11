@@ -4,6 +4,8 @@
 
 The original question behind this project was whether more walkable neighborhoods have more physically active residents. The most obvious measure available was the CDC's estimate of physical inactivity, but that measure counts only leisure-time activity, so a walk to work does not count, and it is modelled from who lives in a place rather than how the place is built. This project asks a more direct question: within the same region, do neighborhoods with higher walkability scores have more people walking to work? The answer is yes. Combined across all regions, the relationship is +0.28, and it is positive in 39 of the 40 largest regions. By contrast, the inactivity estimate changes little with walkability (−0.09), which is what would be expected from a measure that does not describe the built environment.
 
+[[places_diagram]]
+
 ## What this is not
 
 Some conclusions are beyond what these data can support. The first is a causal one: that walkable neighborhoods cause people to walk to work. People who prefer walking may also be more likely to live in places where walking is easier, and this analysis cannot separate those effects.
