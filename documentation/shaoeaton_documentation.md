@@ -53,7 +53,7 @@ can be compared directly. The commuter-weighted row appears on the limits chart.
 
 **Chart 2, the headline (interactive scatter).** Each region is one dot, positioned by its walkability-walking relationship and its walkability-inactivity relationship. The alternative was two histograms. I chose the scatter because the argument depends on comparing both measures within the same region, which separate histograms cannot show. Dot size reflects ZCTA count, and hover labels prevent clutter.
 
-**Chart 3, the 40 large regions (forest plot).** Each region is shown as a point estimate with a 95% interval, sorted from lowest to highest. The alternative was a map. I chose the forest plot because position is easier to compare than colour and because it can display uncertainty directly.
+**Chart 3, the 40 large regions (forest plot).** Each region is shown as a point estimate with a 95% interval, sorted from lowest to highest. The alternative was a map. I chose the forest plot because position is easier to compare than colour and because it can display uncertainty directly. The page shows a compact version: the 5 strongest and 5 weakest regions plus New York, with one shaded row for the other 29 (all positive, all clear of zero); a button opens all 40. The alternative was all 40 rows at once, which took more than a screen to say what 11 rows say.
 
 **The density chart (two dumbbells).** Each dumbbell connects a relationship before and after the other variable is held constant. The alternative was a table of correlations. I chose the dumbbell chart because the size of each change is visible as distance on a common scale.
 

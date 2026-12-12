@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 STEPS = [
     ("chart 2, the headline", ["chart_code/chart2_headline.py", "output/regions_walkshare.csv", "charts/chart2_headline.png"]),
     ("chart 3, the 40 large regions", ["chart_code/chart3_large_regions.py", "output/large_regions_ci.csv", "charts/chart3_large_regions.png"]),
+    ("chart 3, compact (shown on the page)", ["chart_code/chart3_large_regions.py", "output/large_regions_ci.csv", "charts/chart3_compact.png", "--compact"]),
     ("the density chart", ["chart_code/chart_density.py", "output/density_check.csv", "charts/chart_density.png"]),
     ("the limits chart", ["chart_code/chart_limits.py", "output", "charts/chart_limits.png"]),
     ("the page", ["story/build.py"]),

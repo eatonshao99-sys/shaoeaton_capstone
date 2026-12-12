@@ -14,7 +14,7 @@ The second concerns timing. The walkability scores describe neighborhoods as the
 
 The claim here is therefore narrower, but more defensible: within the same region, neighborhoods with higher walkability scores tend to have higher rates of walking to work.
 
-## The test, as set in advance
+## The test, as set in advance {: data-short="The test" }
 
 Before the within-region test was run, the proposal defined what would count as failure. The relationship would be rejected if the combined 95% interval included zero, or if fewer than 30 of the 40 largest regions showed a positive association.
 
@@ -34,9 +34,13 @@ A national average can hide regional differences, so the next chart examines the
 
 Only one region shows a clear negative relationship: −0.37 (95% interval −0.47 to −0.26). This is not a small or noisy case. The region contains New York City, Long Island and lower Westchester, includes 309 neighborhoods, and has a relatively narrow interval. Because the estimate is both large and precise, it deserves closer examination in a later section.
 
-![In 39 of 40 large regions, walking to work rises with walkability](charts/chart3_large_regions.png)
+![In 39 of 40 large regions, walking to work rises with walkability](charts/chart3_compact.png)
 
-## The density objection
+<details class="more"><summary>Show all 40 regions</summary>
+<img src="charts/chart3_large_regions.png" alt="All 40 large regions, each with its 95% interval">
+</details>
+
+## The density objection {: data-short="Density" }
 
 A common objection is that walkability is really just density by another name. The two are closely related: across all neighborhoods in the dataset, their correlation is +0.78. Dense areas place homes, jobs, and services closer together, so a link between walkability and walking could simply reflect population density.
 
@@ -46,7 +50,7 @@ They do, although the relationship is weaker. The estimate falls from +0.28 to +
 
 ![Holding density constant halves the walkability link, but does not erase it](charts/chart_density.png)
 
-## Where the claim stops
+## Where the claim stops {: data-short="Limits" }
 
 The regions in this study are grid squares rather than metropolitan areas, so some cities are split by a boundary. To test whether that matters, I shifted every boundary half a degree north and east and repeated the analysis. The result changed little: +0.279 instead of +0.284, positive in 36 of 37 large regions. With density held constant, the estimate was +0.141, still above the bar set at the check-in.
 
@@ -68,7 +72,7 @@ A second possibility is that the index reaches a ceiling in New York, where near
 
 I do not know why New York City differs from the national pattern. One clue is that within New York City, walkability and density move in opposite directions (−0.47), while on Long Island they rise together (+0.65), as they do nationally (+0.78). The next step would be to examine which components of the walkability index drive that difference.
 
-## What the score is good for
+## What the score is good for {: data-short="Conclusion" }
 
 A walkability score appears to do one job reasonably well. Within the same region, neighborhoods with higher scores tend to have higher rates of walking to work. That relationship survived the proposal's test, remained positive after density was held constant, and changed little when the map boundaries were shifted.
 
